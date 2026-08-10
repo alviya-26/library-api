@@ -1,9 +1,11 @@
 import { type Request, type Response, type NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
+import { Logger } from "../utils/Logger.ts";
 
-export const JWT_SECRET = 'super-secret-key-change-in-production';
+export const JWT_SECRET = process.env.JWT_SECRET ||'super-secret-key-change-in-production';
 
 export const authenticateToken = (req: Request, res: Response, next: NextFunction) => {
+  Logger.info("Middleware: Evaluating request JWT authorization token status");
   const authHeader = req.headers['authorization'];
   const token = authHeader && authHeader.split(' ')[1]; // Format: "Bearer <token>"
 
@@ -19,6 +21,7 @@ export const authenticateToken = (req: Request, res: Response, next: NextFunctio
     (req as any).user = decoded;
     next();
   } catch (error) {
+    Logger.error("Middleware: Token parsing or validation failure");
     res.status(403).json({ success: false, error: "Forbidden: Invalid or expired token" });
   }
 };

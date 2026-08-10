@@ -13,7 +13,7 @@ export class User {
   password!: string;
 
   @ManyToOne(() => Role, (role) => role.users, {
-    eager: true, // Automatically fetches the Role data whenever you fetch a User!
+    eager: true, // Automatically fetches the Role data whenever we fetch a User!
     onDelete: "SET NULL" // If a role is deleted, the user's role becomes null instead of deleting the user
   })
   @JoinColumn({ name: "role_id" }) // Explicitly names the foreign key column in the DB

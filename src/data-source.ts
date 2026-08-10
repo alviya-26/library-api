@@ -19,6 +19,5 @@ export const AppDataSource = new DataSource({
   synchronize: false, // Auto-creating tables in DB 
   entities: [Book, User, Role, Loan],
   logging: false, // Auto creating logging to terminal
-  // logging: process.env.NODE_ENV === 'development',
   migrations: ["./src/migrations/*.ts"], // Tells TypeORM where to find migrations
 });

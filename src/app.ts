@@ -6,6 +6,7 @@ import authRouter from './routes/authRouter.ts';
 import bookRouter from './routes/bookRouter.ts';
 import loanRouter from './routes/loanRoutes.ts';
 import roleRouter from './routes/roleRoutes.ts';
+import userRouter from './routes/userRouter.ts';
 import { globalErrorHandler } from './middlewares/errorHandler.ts';
 
 
@@ -19,6 +20,7 @@ app.use('/auth', authRouter);
 app.use('/books', bookRouter);
 app.use('/loans', loanRouter);
 app.use('/roles', roleRouter);
+app.use('/users', userRouter);
 
 
 // Global Error Handler must be at the very bottom

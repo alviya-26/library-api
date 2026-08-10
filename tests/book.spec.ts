@@ -23,6 +23,7 @@ describe('Book API Endpoints', () => {
     // Reset our mock repository layout before every test case
     mockRepository = {
       find: jest.fn(),
+      findAndCount: jest.fn(),
       create: jest.fn(),
       save: jest.fn()
     };
@@ -36,23 +37,28 @@ describe('Book API Endpoints', () => {
 
   // Test Case 1: Testing Security Protection
   it('should return 200 OK ', async () => {
-    const res = await request(app).get('/books');
-    
+    mockRepository.findAndCount.mockResolvedValue([[{ book_id: 1, book_title: 'The Hobbit', author: 'J.R.R. Tolkien' }], 1]);
+
+    const res = await request(app).get('/books?page=1&limit=10');
+
     expect(res.statusCode).toEqual(200);
   });
 
   // Test Case 2: Testing GET Request (Read Layer)
-  it('should fetch a list of books successfully if authenticated', async () => {
-    const mockBooks = [{ id: 1, title: 'The Hobbit', author: 'J.R.R. Tolkien' }];
-    mockRepository.find.mockResolvedValue(mockBooks);
+  it('should fetch a paginated list of books successfully', async () => {
+    const mockBooks = [{ book_id: 1, book_title: 'The Hobbit', author: 'J.R.R. Tolkien' }];
+    mockRepository.findAndCount.mockResolvedValue([mockBooks, 1]);
 
     const res = await request(app)
-      .get('/books')
-      .set('Authorization', `Bearer ${fakeToken}`); // Passing our test security header
+      .get('/books?page=1&limit=10');
 
     expect(res.statusCode).toEqual(200);
-    expect(Array.isArray(res.body)).toBe(true);
-    expect(res.body[0].title).toEqual('The Hobbit');
+    expect(res.body.success).toBe(true);
+    expect(Array.isArray(res.body.data)).toBe(true);
+    expect(res.body.page).toEqual(1);
+    expect(res.body.limit).toEqual(10);
+    expect(res.body.pagination.totalItems).toEqual(1);
+    expect(res.body.data[0].book_title).toEqual('The Hobbit');
   });
 
   // Test Case 3: Testing POST Payload Validation Rules

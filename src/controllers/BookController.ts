@@ -25,7 +25,7 @@ export class BookController {
     const book = await this.bookService.findBookById(bookId);
     if (!book) {
       res.status(404).json({ error: 'Book not found' });
-      return null;
+      return;
     }
 
     return book;
@@ -35,11 +35,32 @@ export class BookController {
   public async getBooks(req: Request, res: Response, next: NextFunction) {
     Logger.info(`BookController: GET /books triggered`);
     try {
+      const page = Number.parseInt(req.query.page as string, 10) || 1;
+      const limit = Number.parseInt(req.query.limit as string, 10) || 10;
 
-    const books = await this.bookService.getAllBooks();
-    res.status(200).json(books);
-    Logger.info(`BookController: Successfully fetched all books`, { count: books.length });
+      const sanitizedPage = page < 1 ? 1 : page;
+      const sanitizedLimit = limit < 1 ? 10 : limit;
 
+      const { books, pagination } = await this.bookService.getAllBooks(sanitizedPage, sanitizedLimit);
+
+      if (books.length === 0) {
+        res.status(404).json({
+          success: false,
+          message: "No books found on this page",
+          pagination
+        });
+        return;
+      }
+
+      res.status(200).json({
+        success: true,
+        count: books.length,
+        page: pagination.currentPage,
+        limit: pagination.itemsPerPage,
+        total: pagination.totalItems,
+        pagination,
+        data: books
+      });
     } catch (error) {
       Logger.error(`BookController: Error in getBooks`, { error });
       next(error);
@@ -60,6 +81,34 @@ export class BookController {
         next(error);
     }
   }
+
+  // POST: Get books by title
+  public getBooksByName = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const rawTitle = req.params.title;
+      const title = Array.isArray(rawTitle) ? rawTitle[0] : rawTitle;
+
+      if (!title) {
+        res.status(400).json({ error: "The 'title' parameter is required" });
+        return;
+      }
+
+      const books = await this.bookService.findBooksByTitle(title);
+
+      if (!books || books.length === 0) { // Since it can return an empty array, should check whether length is 0 
+        res.status(404).json({ success: false, error: "Book not Found" }); 
+        return;
+      }
+
+      res.status(200).json({
+        success: true,
+        count: books.length,
+        data: books
+      });
+    } catch (error: any) {
+      next(error); 
+    }
+  };
 
   // POST: Create a new book
   public async createBook(req: Request, res: Response, next: NextFunction) {
@@ -107,7 +156,7 @@ export class BookController {
       }
 
       const header = lines[0]?.split(',').map(field => field.trim().toLowerCase()) ?? [];
-      const expectedHeader = ['title', 'author', 'publishedyear'];
+      const expectedHeader = ['title', 'author', 'publishedYear'];
 
       if (header.length < 2 || !expectedHeader.every((column, index) => header[index] === column)) {
         res.status(400).json({
@@ -190,8 +239,8 @@ export class BookController {
       if (!book) return;
 
       await this.bookService.deleteBook(book);
-      res.status(204).send();
-      Logger.info(`BookController: Successfully deleted book`, { book_id: book.book_id });
+      res.status(200).json({message: 'Book Deleted'});
+      Logger.info(`BookController: Successfully deleted book`);
     } catch (error) {
       Logger.error(`BookController: Error in deleteBook`, { error });
       next(error);

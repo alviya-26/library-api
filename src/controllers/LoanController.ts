@@ -1,28 +1,45 @@
 import type { Request, Response, NextFunction } from "express";
 import { LoanService } from "../services/LoanService.ts";
 import { Logger } from "../utils/Logger.ts";
+import { error } from "node:console";
 
 export class LoanController {
   private loanService = new LoanService();
 
+  // POST: Issue a book to user
   public issueBook = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     Logger.info(`LoanController: POST /loans/issue triggered`);
     try {
-      const { user_id, book_id, due_date, status } = req.body;
+      const { user_id, book_id} = req.body;
 
-      if(!user_id || !book_id || !due_date) {
-        res.status(400).json({ success: false, error: 'user_id, book_id, and due_date are required' });
+      if(!user_id || !book_id ) {
+        res.status(400).json({ success: false, error: 'user_id and book_id are required' });
         return;
       }
 
-      if (status && status !== "Issued") {
-        res.status(400).json({ success: false, error: 'Invalid status. Only "Issued" is allowed when issuing a book.' });
+      const checkLoan = await this.loanService.checkIssuedBook(book_id);
+      if (checkLoan) {
+        res.status(400).json({ success: false, error: 'current book is already issued'});
         return;
       }
 
-      const loan = await this.loanService.issueBook(user_id, book_id, due_date);
+      const loan = await this.loanService.issueBook(user_id, book_id);
 
-      res.status(201).json({ success: true, data: loan });
+      res.status(201).json({
+        success: true,
+        data: {
+          loan_id: loan.loan_id,
+          issue_date: loan.issue_date,
+          due_date: loan.due_date,
+          returned_date: loan.returned_date,
+          status: loan.status,
+          book: loan.book,
+          user: {
+            user_id: loan.user?.user_id,
+            user_email: loan.user?.user_email,
+          },
+        },
+      });
       Logger.info(`LoanController: Successfully issued book`, { loan_id: loan.loan_id, user_id, book_id });
     } catch (error) {
       Logger.error(`LoanController: Error issuing book`, { error });
@@ -30,6 +47,8 @@ export class LoanController {
     }
   };
 
+
+  // GET: Display an issued book by Loan ID 
   public getIssuedBook = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     Logger.info(`LoanController: GET /loans/:id triggered`);
     try {
@@ -62,6 +81,7 @@ export class LoanController {
     }
   };
 
+  // POST: Return an issued book
   public returnIssuedBook = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     Logger.info(`LoanController: POST /loans/return/:id triggered`);
     try {
@@ -70,13 +90,28 @@ export class LoanController {
       const loan = await this.loanService.returnIssuedBook(loanId);
 
       Logger.info(`LoanController: Successfully returned issued book`, { loan_id: loan.loan_id });
-      res.json({ success: true, data: loan });
+      res.json({
+        success: true,
+        data: {
+          loan_id: loan.loan_id,
+          issue_date: loan.issue_date,
+          due_date: loan.due_date,
+          returned_date: loan.returned_date,
+          status: loan.status,
+          book: loan.book,
+          user: {
+            user_id: loan.user?.user_id,
+            user_email: loan.user?.user_email,
+          },
+        },
+      });
     } catch (error) {
       Logger.error(`LoanController: Error returning issued book`, { error });
       res.status(404).json({ success: false, error: (error as Error).message });
     }
   };
 
+  // GET: Retrieve loans assigned to current User
   public getMyLoans = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     Logger.info(`LoanController: GET /loans/my-loans triggered`);
     try {
