@@ -1,0 +1,15 @@
+[INFO] [2026-08-10T09:50:16.939Z] ✅ Notification Database Connected
+[ERROR] [2026-08-10T09:50:19.212Z] Kafka Admin error: KafkaJSNonRetriableError
+  Caused by: KafkaJSConnectionError: Connection error: 
+    at Socket.onError (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\kafkajs\src\network\connection.js:210:23)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[ERROR] [2026-08-10T09:50:20.841Z] ❌ Failed to start Notification Service: KafkaJSNonRetriableError
+  Caused by: KafkaJSConnectionError: Connection error: 
+    at Socket.onError (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\kafkajs\src\network\connection.js:210:23)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)

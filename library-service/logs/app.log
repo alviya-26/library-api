@@ -1,0 +1,18 @@
+[INFO] [2026-08-10T09:51:25.359Z] Database connected.
+[INFO] [2026-08-10T09:51:25.371Z] Migrations executed successfully.
+[ERROR] [2026-08-10T09:51:26.409Z] Kafka Admin Error while setting up topics: KafkaJSNonRetriableError
+  Caused by: KafkaJSConnectionError: Connection error: 
+    at Socket.onError (C:\Users\alviya.sunny\Training\library-api\library-service\node_modules\kafkajs\src\network\connection.js:210:23)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[INFO] [2026-08-10T09:51:26.409Z] Kafka Admin: Disconnected.
+[WARN] [2026-08-10T09:51:27.339Z] Kafka unavailable. Running app without messaging.
+[ERROR] [2026-08-10T09:51:28.091Z] Library Consumer Error: KafkaJSNonRetriableError
+  Caused by: KafkaJSConnectionError: Connection error: 
+    at Socket.onError (C:\Users\alviya.sunny\Training\library-api\library-service\node_modules\kafkajs\src\network\connection.js:210:23)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
