@@ -1,0 +1,42 @@
+local.file_match "library_logs" {
+  path_targets = [{
+    "__path__" = "/var/log/library-service.log",
+    "job"      = "library-service", 
+  }]
+}
+
+local.file_match "payment_logs" {
+  path_targets = [{
+    "__path__" = "/var/log/payment-service.log",
+    "job"      = "payment-service",
+  }]
+}
+
+local.file_match "notification_logs" {
+  path_targets = [{
+    "__path__" = "/var/log/notification-service.log",
+    "job"      = "notification-service",
+  }]
+}
+
+loki.source.file "app_logs" {
+  targets = concat(
+    local.file_match.library_logs.targets,
+    local.file_match.payment_logs.targets,
+    local.file_match.notification_logs.targets,
+  )
+  forward_to = [loki.write.endpoint.receiver]
+}
+
+
+// --- SHIP LOGS TO LOKI CONTAINER ---
+loki.write "endpoint" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
+
+logging {
+  level  = "info"
+  format = "logfmt"
+}

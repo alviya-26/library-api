@@ -14,7 +14,7 @@ router.get("/user/:userId", validateUUIDParam("userId"), controller.getDuesByUse
 router.get("/loan/:loanId", validateUUIDParam("loanId"), controller.getDuesByLoanId);
 router.get("/status/:status", controller.getDuesByStatus);
 
-// router.patch("/:id/pay", validateUUIDParam("id"), controller.markPaid); // done by another service through kafka
+router.patch("/:id/pay", validateUUIDParam("id"), controller.markPaid); // done by another service through kafka
 router.patch("/:id/error", validateUUIDParam("id"), controller.markError);
 
 export default router;

@@ -1,18 +1,1753 @@
-[INFO] [2026-08-10T09:51:25.359Z] Database connected.
-[INFO] [2026-08-10T09:51:25.371Z] Migrations executed successfully.
-[ERROR] [2026-08-10T09:51:26.409Z] Kafka Admin Error while setting up topics: KafkaJSNonRetriableError
+[INFO] [2026-09-01T10:07:58.195Z] BookController: GET /books triggered
+[DEBUG] [2026-09-01T10:07:58.195Z] BookService: Fetching all books
+[INFO] [2026-09-01T10:07:58.196Z] [CACHE HIT] Paginated list retrieved for Page 1
+[DEBUG] [2026-09-01T10:10:00.991Z] BookService: Fetching books by title {"book_title":"pride"}
+[DEBUG] [2026-09-01T10:20:02.225Z] BookService: Fetching books by title {"book_title":"white"}
+[INFO] [2026-09-01T10:26:23.622Z] Redis Connected
+[INFO] [2026-09-01T10:26:23.760Z] Database connected.
+[INFO] [2026-09-01T10:26:23.770Z] Migrations executed successfully.
+[INFO] [2026-09-01T10:26:23.791Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-01T10:26:23.811Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-01T10:26:23.812Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-01T10:26:23.820Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-01T10:26:23.826Z] [KAFKA] Kafka Consumer Connected
+[ERROR] [2026-09-01T10:27:23.381Z] API Error {
+  "method": "GET",
+  "url": "/books/boom",
+  "message": "Test request failure",
+  "stack": "Error: Test request failure\n    at file:///C:/Users/alviya.sunny/Training/library-api/library-service/[eval1]:1:482\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\n    at async node:internal/modules/esm/loader:224:26\n    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:221:20)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)",
+  "error": {}
+}
+[INFO] [2026-09-01T10:29:28.531Z] Redis Connected
+[INFO] [2026-09-01T10:29:28.676Z] Database connected.
+[INFO] [2026-09-01T10:29:28.695Z] Migrations executed successfully.
+[INFO] [2026-09-01T10:29:28.717Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-01T10:29:28.733Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-01T10:29:28.734Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-01T10:29:28.743Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-01T10:29:28.750Z] [KAFKA] Kafka Consumer Connected
+[DEBUG] [2026-09-01T10:31:13.303Z] BookService: Fetching books by title {
+  "book_title": "white"
+}
+[INFO] [2026-09-01T10:32:09.020Z] BookController: GET /books/:id triggered {
+  "params": {
+    "id": "2"
+  }
+}
+[INFO] [2026-09-01T10:32:09.020Z] BookController: resolveBookFromParams called {
+  "params": {
+    "id": "2"
+  }
+}
+[DEBUG] [2026-09-01T10:32:09.021Z] BookService: Fetching book by id {
+  "book_id": 2
+}
+[DEBUG] [2026-09-01T10:32:09.022Z] [CACHE MISS] Fetching Book ID 2 from PostgreSQL
+[INFO] [2026-09-01T10:32:09.157Z] BookController: Successfully fetched book by ID {
+  "book_id": 2
+}
+[INFO] [2026-09-01T10:33:54.940Z] BookController: GET /books/:id triggered {
+  "params": {
+    "id": "200"
+  }
+}
+[INFO] [2026-09-01T10:33:54.940Z] BookController: resolveBookFromParams called {
+  "params": {
+    "id": "200"
+  }
+}
+[DEBUG] [2026-09-01T10:33:54.941Z] BookService: Fetching book by id {
+  "book_id": 200
+}
+[DEBUG] [2026-09-01T10:33:54.943Z] [CACHE MISS] Fetching Book ID 200 from PostgreSQL
+[INFO] [2026-09-01T10:41:10.844Z] Redis Connected
+[INFO] [2026-09-01T10:41:10.975Z] Database connected.
+[INFO] [2026-09-01T10:41:10.984Z] Migrations executed successfully.
+[INFO] [2026-09-01T10:41:10.997Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-01T10:41:11.009Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-01T10:41:11.010Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-01T10:41:11.016Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-01T10:41:11.024Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-01T10:41:20.107Z] BookController: GET /books/:id triggered {
+  "params": {
+    "id": "200"
+  }
+}
+[INFO] [2026-09-01T10:41:20.108Z] BookController: resolveBookFromParams called {
+  "params": {
+    "id": "200"
+  }
+}
+[DEBUG] [2026-09-01T10:41:20.108Z] BookService: Fetching book by id {
+  "book_id": 200
+}
+[DEBUG] [2026-09-01T10:41:20.110Z] [CACHE MISS] Fetching Book ID 200 from PostgreSQL
+[ERROR] [2026-09-01T10:41:20.114Z] BookController: Book ID 200 not found
+[INFO] [2026-09-01T10:41:44.189Z] Redis Connected
+[INFO] [2026-09-01T10:41:44.314Z] Database connected.
+[INFO] [2026-09-01T10:41:44.322Z] Migrations executed successfully.
+[INFO] [2026-09-01T10:41:44.333Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-01T10:41:44.346Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-01T10:41:44.347Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-01T10:41:44.354Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-01T10:41:44.361Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-01T10:43:18.622Z] BookController: GET /books/:id triggered {
+  "params": {
+    "id": "20"
+  }
+}
+[INFO] [2026-09-01T10:43:18.623Z] BookController: resolveBookFromParams called {
+  "params": {
+    "id": "20"
+  }
+}
+[DEBUG] [2026-09-01T10:43:18.623Z] BookService: Fetching book by id {
+  "book_id": 20
+}
+[DEBUG] [2026-09-01T10:43:18.624Z] [CACHE MISS] Fetching Book ID 20 from PostgreSQL
+[ERROR] [2026-09-01T10:43:18.775Z] BookController: Book of ID 20 not found
+[INFO] [2026-09-01T10:43:24.933Z] BookController: GET /books/:id triggered {
+  "params": {
+    "id": "2"
+  }
+}
+[INFO] [2026-09-01T10:43:24.933Z] BookController: resolveBookFromParams called {
+  "params": {
+    "id": "2"
+  }
+}
+[DEBUG] [2026-09-01T10:43:24.934Z] BookService: Fetching book by id {
+  "book_id": 2
+}
+[DEBUG] [2026-09-01T10:43:24.935Z] [CACHE MISS] Fetching Book ID 2 from PostgreSQL
+[INFO] [2026-09-01T10:43:24.940Z] BookController: Successfully fetched book by ID {
+  "book_id": 2
+}
+[INFO] [2026-09-01T11:51:52.914Z] Redis Connected
+[INFO] [2026-09-01T11:51:53.053Z] Database connected.
+[INFO] [2026-09-01T11:51:53.068Z] Migrations executed successfully.
+[INFO] [2026-09-01T11:51:53.081Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-01T11:51:53.094Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-01T11:51:53.095Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-01T11:51:53.104Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-01T11:51:53.111Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-01T11:52:00.208Z] Redis Connected
+[INFO] [2026-09-01T11:52:00.326Z] Database connected.
+[INFO] [2026-09-01T11:52:00.336Z] Migrations executed successfully.
+[INFO] [2026-09-01T11:52:00.349Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-01T11:52:00.358Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-01T11:52:00.358Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-01T11:52:00.364Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-01T11:52:00.370Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-01T12:03:45.315Z] BookController: GET /books/:id triggered {
+  "params": {
+    "id": "2"
+  }
+}
+[INFO] [2026-09-01T12:03:45.316Z] BookController: resolveBookFromParams called {
+  "params": {
+    "id": "2"
+  }
+}
+[DEBUG] [2026-09-01T12:03:45.316Z] BookService: Fetching book by id {
+  "book_id": 2
+}
+[DEBUG] [2026-09-01T12:03:45.318Z] [CACHE MISS] Fetching Book ID 2 from PostgreSQL
+[INFO] [2026-09-01T12:03:45.477Z] BookController: Successfully fetched book by ID {
+  "book_id": 2
+}
+[INFO] [2026-09-01T12:04:35.342Z] BookController: GET /books triggered
+[DEBUG] [2026-09-01T12:04:35.342Z] BookService: Fetching all books
+[INFO] [2026-09-01T12:04:35.343Z] [CACHE MISS] Fetching Page 1 from PostgreSQL
+[INFO] [2026-09-01T12:04:44.339Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-02T03:47:18.988Z] Redis Connected
+[INFO] [2026-09-02T03:47:19.119Z] Database connected.
+[INFO] [2026-09-02T03:47:19.140Z] Migrations executed successfully.
+[INFO] [2026-09-02T03:47:19.161Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-02T03:47:19.183Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-02T03:47:19.184Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-02T03:47:19.191Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-02T03:47:19.198Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-02T09:12:44.759Z] Redis Connected
+[ERROR] [2026-09-02T09:12:44.761Z] Redis Error: Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:216:20)
+[ERROR] [2026-09-02T09:12:44.869Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:45.034Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:45.248Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:45.513Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:45.819Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:46.186Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:46.601Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:47.066Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:47.583Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:48.145Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:48.752Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:49.419Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:50.122Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:50.880Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:51.688Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:52.552Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:53.454Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:54.412Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:55.415Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:56.472Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:57.581Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:58.742Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:12:59.947Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:13:01.213Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:13:02.533Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:13:03.895Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:13:05.301Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:13:06.768Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:13:08.277Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:13:09.831Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:13:11.450Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:13:13.113Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:13:14.817Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:13:16.581Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:13:18.383Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:13:20.246Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:13:22.147Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:13:24.112Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:13:26.121Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-02T09:13:28.135Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[INFO] [2026-09-02T09:50:41.849Z] Redis Connected
+[INFO] [2026-09-02T09:50:42.070Z] Database connected.
+[INFO] [2026-09-02T09:50:42.138Z] Migrations executed successfully.
+[INFO] [2026-09-02T09:50:42.163Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-02T09:50:42.189Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-02T09:50:42.190Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-02T09:50:42.199Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-02T09:50:42.208Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-02T11:22:26.294Z] BookController: GET /books triggered
+[DEBUG] [2026-09-02T11:22:26.297Z] BookService: Fetching all books
+[INFO] [2026-09-02T11:22:26.312Z] [CACHE MISS] Fetching Page 1 from PostgreSQL
+[INFO] [2026-09-02T11:23:15.276Z] AuthController: POST /login triggered
+[DEBUG] [2026-09-02T11:23:15.276Z] AuthService: Authenticating user login credentials {
+  "email": "admin@library.com"
+}
+[INFO] [2026-09-02T11:23:41.594Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-02T11:23:41.596Z] UserController: GET /users triggered
+[DEBUG] [2026-09-02T11:23:41.596Z] UserService: Fetching all users
+[INFO] [2026-09-02T11:24:44.180Z] AuthController: POST /register triggered
+[DEBUG] [2026-09-02T11:24:44.181Z] AuthService: Registering a new user account {
+  "email": "user10@example.com"
+}
+[INFO] [2026-09-02T11:24:51.508Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-02T11:24:51.508Z] UserController: GET /users triggered
+[DEBUG] [2026-09-02T11:24:51.508Z] UserService: Fetching all users
+[INFO] [2026-09-02T11:25:06.769Z] BookController: GET /books/:id triggered {
+  "params": {
+    "id": "10"
+  }
+}
+[INFO] [2026-09-02T11:25:06.769Z] BookController: resolveBookFromParams called {
+  "params": {
+    "id": "10"
+  }
+}
+[DEBUG] [2026-09-02T11:25:06.770Z] BookService: Fetching book by id {
+  "book_id": 10
+}
+[DEBUG] [2026-09-02T11:25:06.776Z] [CACHE MISS] Fetching Book ID 10 from PostgreSQL
+[INFO] [2026-09-02T11:25:06.904Z] BookController: Successfully fetched book by ID {
+  "book_id": 10
+}
+[INFO] [2026-09-02T11:26:00.489Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-02T11:26:00.490Z] LoanController: POST /loans/issue triggered
+[DEBUG] [2026-09-02T11:26:00.490Z] LoanService: Checking if book issued {
+  "book_id": 10
+}
+[INFO] [2026-09-02T11:26:13.352Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-02T11:26:13.353Z] LoanController: POST /loans/return/:id triggered
+[DEBUG] [2026-09-02T11:26:13.353Z] LoanService: Returning issued book {
+  "loan_id": 10
+}
+[DEBUG] [2026-09-02T11:26:13.353Z] LoanService: Fetching issued loan {
+  "loan_id": 10
+}
+[ERROR] [2026-09-02T11:26:13.497Z] LoanController: Error returning issued book {
+  "error": {}
+}
+[INFO] [2026-09-02T11:26:51.019Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-02T11:26:51.020Z] LoanController: GET /loans/:id triggered
+[DEBUG] [2026-09-02T11:26:51.020Z] LoanService: Fetching issued loan {
+  "loan_id": 9
+}
+[INFO] [2026-09-02T11:27:21.857Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-02T11:27:21.858Z] LoanController: POST /loans/issue triggered
+[DEBUG] [2026-09-02T11:27:21.859Z] LoanService: Checking if book issued {
+  "book_id": 10
+}
+[INFO] [2026-09-02T11:28:36.803Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-02T11:28:36.804Z] LoanController: GET /loans/:id triggered
+[DEBUG] [2026-09-02T11:28:36.804Z] LoanService: Fetching issued loan {
+  "loan_id": 12
+}
+[INFO] [2026-09-02T11:29:01.147Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-02T11:29:01.148Z] LoanController: POST /loans/return/:id triggered
+[DEBUG] [2026-09-02T11:29:01.148Z] LoanService: Returning issued book {
+  "loan_id": 12
+}
+[DEBUG] [2026-09-02T11:29:01.149Z] LoanService: Fetching issued loan {
+  "loan_id": 12
+}
+[INFO] [2026-09-02T11:29:01.290Z] LoanController: Successfully returned issued book {
+  "loan_id": 12
+}
+[INFO] [2026-09-02T11:29:35.631Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-02T11:29:35.632Z] LoanController: POST /loans/issue triggered
+[DEBUG] [2026-09-02T11:29:35.632Z] LoanService: Checking if book issued {
+  "book_id": 10
+}
+[DEBUG] [2026-09-02T11:29:35.772Z] LoanService: Issuing book {
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-02T11:29:35.779Z] LoanController: Successfully issued book {
+  "loan_id": 13,
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-02T11:29:45.374Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-02T11:29:45.375Z] LoanController: GET /loans/:id triggered
+[DEBUG] [2026-09-02T11:29:45.375Z] LoanService: Fetching issued loan {
+  "loan_id": 13
+}
+[INFO] [2026-09-02T11:30:41.941Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-02T11:30:41.942Z] LoanController: POST /loans/return/:id triggered
+[DEBUG] [2026-09-02T11:30:41.942Z] LoanService: Returning issued book {
+  "loan_id": 13
+}
+[DEBUG] [2026-09-02T11:30:41.942Z] LoanService: Fetching issued loan {
+  "loan_id": 13
+}
+[INFO] [2026-09-02T11:30:42.181Z] [KAFKA] Published 'loan.overdue' for Loan ID: 13
+[INFO] [2026-09-02T11:30:42.485Z] [KAFKA] 'due.created' received for Loan ID: 13
+[INFO] [2026-09-02T11:30:42.493Z] [KAFKA] Successfully attached due_id (8a3571cd-1a9f-4105-b46a-a028aa98d101) to Loan ID: 13
+[INFO] [2026-09-03T06:20:15.394Z] Redis Connected
+[INFO] [2026-09-03T06:20:15.586Z] Database connected.
+[INFO] [2026-09-03T06:20:15.628Z] Migrations executed successfully.
+[ERROR] [2026-09-03T06:20:16.611Z] [KAFKA] Kafka Admin Error while setting up topics: KafkaJSNonRetriableError
   Caused by: KafkaJSConnectionError: Connection error: 
     at Socket.onError (C:\Users\alviya.sunny\Training\library-api\library-service\node_modules\kafkajs\src\network\connection.js:210:23)
     at Socket.emit (node:events:509:28)
     at emitErrorNT (node:internal/streams/destroy:170:8)
     at emitErrorCloseNT (node:internal/streams/destroy:129:3)
     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
-[INFO] [2026-08-10T09:51:26.409Z] Kafka Admin: Disconnected.
-[WARN] [2026-08-10T09:51:27.339Z] Kafka unavailable. Running app without messaging.
-[ERROR] [2026-08-10T09:51:28.091Z] Library Consumer Error: KafkaJSNonRetriableError
+[INFO] [2026-09-03T06:20:16.611Z] [KAFKA] Kafka Admin: Disconnected.
+[WARN] [2026-09-03T06:20:17.356Z] [KAFKA] Kafka unavailable. Running app without messaging.
+[ERROR] [2026-09-03T06:20:18.494Z] [KAFKA] Library Consumer Error: KafkaJSNonRetriableError
   Caused by: KafkaJSConnectionError: Connection error: 
     at Socket.onError (C:\Users\alviya.sunny\Training\library-api\library-service\node_modules\kafkajs\src\network\connection.js:210:23)
     at Socket.emit (node:events:509:28)
     at emitErrorNT (node:internal/streams/destroy:170:8)
     at emitErrorCloseNT (node:internal/streams/destroy:129:3)
     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[INFO] [2026-09-03T06:42:58.838Z] Redis Connected
+[INFO] [2026-09-03T06:42:59.018Z] Database connected.
+[INFO] [2026-09-03T06:42:59.046Z] Migrations executed successfully.
+[INFO] [2026-09-03T06:42:59.078Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-03T06:42:59.306Z] [KAFKA] Kafka Admin: Created missing topics: loan.overdue, due.paid, due.payment, due.created
+[INFO] [2026-09-03T06:42:59.307Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-03T06:42:59.314Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-03T06:42:59.320Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-03T06:53:21.616Z] Redis Connected
+[INFO] [2026-09-03T06:53:21.729Z] Redis Connected
+[INFO] [2026-09-03T07:00:20.281Z] Redis Connected
+[INFO] [2026-09-03T07:00:20.399Z] Redis Connected
+[INFO] [2026-09-03T07:08:37.126Z] Redis Connected
+[INFO] [2026-09-03T07:08:37.243Z] Redis Connected
+[INFO] [2026-09-03T07:16:58.491Z] BookController: GET /books triggered
+[DEBUG] [2026-09-03T07:16:58.492Z] BookService: Fetching all books
+[INFO] [2026-09-03T07:16:58.495Z] [CACHE MISS] Fetching Page 1 from PostgreSQL
+[INFO] [2026-09-03T07:17:12.053Z] BookController: GET /books triggered
+[DEBUG] [2026-09-03T07:17:12.053Z] BookService: Fetching all books
+[INFO] [2026-09-03T07:17:12.055Z] [CACHE HIT] Paginated list retrieved for Page 1
+[INFO] [2026-09-03T07:33:58.820Z] Redis Connected
+[INFO] [2026-09-03T07:33:58.926Z] Redis Connected
+[INFO] [2026-09-03T07:33:59.085Z] Redis Connected
+[ERROR] [2026-09-03T07:33:59.295Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-03T07:33:59.559Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-03T07:33:59.860Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-03T07:34:00.227Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-03T07:34:00.643Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-03T07:34:01.110Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-03T07:34:01.613Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-03T07:34:02.180Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-03T07:34:02.793Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-03T07:34:03.459Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-03T07:34:04.175Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-03T07:34:04.927Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-03T07:34:05.741Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-03T07:34:06.606Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[INFO] [2026-09-08T06:53:33.717Z] Redis Connected
+[INFO] [2026-09-08T06:53:33.873Z] Database connected.
+[INFO] [2026-09-08T06:53:33.893Z] Migrations executed successfully.
+[INFO] [2026-09-08T06:53:33.919Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-08T06:53:34.144Z] [KAFKA] Kafka Admin: Created missing topics: loan.overdue, due.paid, due.payment, due.created
+[INFO] [2026-09-08T06:53:34.145Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-08T06:53:34.151Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-08T06:53:34.157Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-08T07:18:52.254Z] AuthController: POST /login triggered
+[DEBUG] [2026-09-08T07:18:52.254Z] AuthService: Authenticating user login credentials {
+  "email": "admin@library.com"
+}
+[INFO] [2026-09-08T07:19:19.694Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-08T07:19:19.701Z] LoanController: GET /loans/:id triggered
+[DEBUG] [2026-09-08T07:19:19.702Z] LoanService: Fetching issued loan {
+  "loan_id": 12
+}
+[INFO] [2026-09-08T07:19:32.247Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-08T07:19:32.247Z] LoanController: GET /loans/:id triggered
+[DEBUG] [2026-09-08T07:19:32.247Z] LoanService: Fetching issued loan {
+  "loan_id": 13
+}
+[INFO] [2026-09-08T07:19:43.066Z] Middleware: Evaluating request JWT authorization token status
+[DEBUG] [2026-09-08T07:19:43.067Z] LoanService: Initiating due payment for Loan ID {
+  "loanId": 13
+}
+[INFO] [2026-09-08T07:19:43.287Z] [KAFKA] Published 'due.payment' for Due ID: 8a3571cd-1a9f-4105-b46a-a028aa98d101
+[INFO] [2026-09-08T07:19:43.514Z] [KAFKA] 'due.paid' received for Loan ID: 13
+[INFO] [2026-09-08T07:19:43.530Z] [KAFKA] Loan ID 13 status updated to 'Returned'. Loan closed!
+[INFO] [2026-09-08T07:42:07.491Z] Redis Connected
+[ERROR] [2026-09-08T07:42:07.609Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-08T07:42:07.772Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-08T07:42:07.989Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-08T07:42:08.256Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-08T07:42:08.558Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-08T07:42:08.922Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-08T07:42:09.324Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-08T07:42:09.790Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-08T07:42:10.296Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-08T07:42:10.855Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-08T07:42:11.472Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-08T07:42:12.139Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-08T07:42:12.843Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-08T07:42:13.605Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-08T07:42:14.413Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-08T07:42:15.271Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-08T07:42:16.180Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[INFO] [2026-09-08T09:48:15.511Z] Redis Connected
+[INFO] [2026-09-08T09:48:15.760Z] Database connected.
+[INFO] [2026-09-08T09:48:15.795Z] Migrations executed successfully.
+[INFO] [2026-09-08T09:48:15.814Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-08T09:48:15.834Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-08T09:48:15.835Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-08T09:48:15.844Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-08T09:48:15.851Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-08T10:12:46.483Z] Middleware: Evaluating request JWT authorization token status
+[ERROR] [2026-09-08T10:12:46.489Z] Middleware: Token parsing or validation failure
+[INFO] [2026-09-08T10:12:55.799Z] AuthController: POST /login triggered
+[DEBUG] [2026-09-08T10:12:55.799Z] AuthService: Authenticating user login credentials {
+  "email": "admin@library.com"
+}
+[INFO] [2026-09-08T10:13:16.522Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-08T10:13:16.523Z] LoanController: POST /loans/issue triggered
+[DEBUG] [2026-09-08T10:13:16.523Z] LoanService: Checking if book issued {
+  "book_id": 10
+}
+[DEBUG] [2026-09-08T10:13:16.692Z] LoanService: Issuing book {
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-08T10:13:16.703Z] LoanController: Successfully issued book {
+  "loan_id": 14,
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-08T10:13:24.179Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-08T10:13:24.182Z] LoanController: GET /loans/:id triggered
+[DEBUG] [2026-09-08T10:13:24.182Z] LoanService: Fetching issued loan {
+  "loan_id": 14
+}
+[INFO] [2026-09-08T10:13:45.579Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-08T10:13:45.579Z] LoanController: POST /loans/return/:id triggered
+[DEBUG] [2026-09-08T10:13:45.580Z] LoanService: Returning issued book {
+  "loan_id": 14
+}
+[DEBUG] [2026-09-08T10:13:45.580Z] LoanService: Fetching issued loan {
+  "loan_id": 14
+}
+[INFO] [2026-09-08T10:13:45.924Z] [KAFKA] Published 'loan.overdue' for Loan ID: 14
+[INFO] [2026-09-08T10:21:53.913Z] [KAFKA] 'due.created' received for Loan ID: 14
+[INFO] [2026-09-08T10:21:54.045Z] [KAFKA] Successfully attached due_id (5d5b7d91-602c-4114-ba63-1181d95e59c8) to Loan ID: 14
+[INFO] [2026-09-08T10:23:16.031Z] Middleware: Evaluating request JWT authorization token status
+[DEBUG] [2026-09-08T10:23:16.036Z] LoanService: Initiating due payment for Loan ID {
+  "loanId": 14
+}
+[INFO] [2026-09-08T10:23:16.194Z] [KAFKA] Published 'due.payment' for Due ID: 5d5b7d91-602c-4114-ba63-1181d95e59c8
+[INFO] [2026-09-08T10:23:16.364Z] [KAFKA] 'due.paid' received for Loan ID: 14
+[INFO] [2026-09-08T10:23:16.370Z] [KAFKA] Loan ID 14 status updated to 'Returned'. Loan closed!
+[INFO] [2026-09-08T11:45:30.920Z] Redis Connected
+[INFO] [2026-09-08T11:45:31.056Z] Database connected.
+[INFO] [2026-09-08T11:45:31.076Z] Migrations executed successfully.
+[INFO] [2026-09-08T11:45:31.098Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-08T11:45:32.825Z] Redis Connected
+[INFO] [2026-09-08T11:45:32.964Z] Database connected.
+[INFO] [2026-09-08T11:45:32.972Z] Migrations executed successfully.
+[INFO] [2026-09-08T11:45:32.985Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-08T11:45:32.992Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-08T11:45:32.993Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-08T11:45:32.998Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-08T11:45:33.005Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-08T11:45:35.042Z] Redis Connected
+[INFO] [2026-09-08T11:45:35.191Z] Database connected.
+[INFO] [2026-09-08T11:45:35.210Z] Migrations executed successfully.
+[INFO] [2026-09-08T11:45:35.226Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-08T11:45:35.237Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-08T11:45:35.238Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-08T11:45:35.243Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-08T11:45:35.248Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-08T11:45:39.767Z] Redis Connected
+[INFO] [2026-09-08T11:45:39.911Z] Database connected.
+[INFO] [2026-09-08T11:45:39.922Z] Migrations executed successfully.
+[INFO] [2026-09-08T11:45:39.936Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-08T11:45:39.950Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-08T11:45:39.951Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-08T11:45:39.957Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-08T11:45:39.964Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-08T11:54:01.470Z] Redis Connected
+[INFO] [2026-09-08T11:54:01.616Z] Database connected.
+[INFO] [2026-09-08T11:54:01.632Z] Migrations executed successfully.
+[INFO] [2026-09-08T11:54:01.647Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-08T11:54:01.658Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-08T11:54:01.659Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-08T11:54:01.665Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-08T11:54:01.672Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-08T12:16:48.988Z] Middleware: Evaluating request JWT authorization token status
+[ERROR] [2026-09-08T12:16:48.990Z] Middleware: Token parsing or validation failure
+[INFO] [2026-09-08T12:16:55.481Z] AuthController: POST /login triggered
+[DEBUG] [2026-09-08T12:16:55.481Z] AuthService: Authenticating user login credentials {
+  "email": "admin@library.com"
+}
+[INFO] [2026-09-08T12:17:13.341Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-08T12:17:13.342Z] LoanController: POST /loans/issue triggered
+[DEBUG] [2026-09-08T12:17:13.342Z] LoanService: Checking if book issued {
+  "book_id": 10
+}
+[DEBUG] [2026-09-08T12:17:13.507Z] LoanService: Issuing book {
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-08T12:17:13.524Z] LoanController: Successfully issued book {
+  "loan_id": 15,
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-08T12:17:21.244Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-08T12:17:21.245Z] LoanController: GET /loans/:id triggered
+[DEBUG] [2026-09-08T12:17:21.245Z] LoanService: Fetching issued loan {
+  "loan_id": 15
+}
+[INFO] [2026-09-08T12:17:58.526Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-08T12:17:58.527Z] LoanController: POST /loans/return/:id triggered
+[DEBUG] [2026-09-08T12:17:58.527Z] LoanService: Returning issued book {
+  "loan_id": 15
+}
+[DEBUG] [2026-09-08T12:17:58.528Z] LoanService: Fetching issued loan {
+  "loan_id": 15
+}
+[INFO] [2026-09-08T12:17:58.715Z] [KAFKA] Published 'loan.overdue' for Loan ID: 15
+[INFO] [2026-09-08T12:19:34.725Z] [KAFKA] 'due.created' received for Loan ID: 15
+[INFO] [2026-09-08T12:19:34.849Z] [KAFKA] Successfully attached due_id (d36aeae0-1b54-46ed-ac50-af68245b9cbd) to Loan ID: 15
+[INFO] [2026-09-08T12:20:39.033Z] Middleware: Evaluating request JWT authorization token status
+[DEBUG] [2026-09-08T12:20:39.033Z] LoanService: Initiating due payment for Loan ID {
+  "loanId": 15
+}
+[INFO] [2026-09-08T12:20:39.188Z] [KAFKA] Published 'due.payment' for Due ID: d36aeae0-1b54-46ed-ac50-af68245b9cbd
+[INFO] [2026-09-08T12:22:27.429Z] [KAFKA] 'due.paid' received for Loan ID: 15
+[INFO] [2026-09-08T12:22:27.587Z] [KAFKA] Loan ID 15 status updated to 'Returned'. Loan closed!
+[INFO] [2026-09-09T07:29:25.467Z] Redis Connected
+[INFO] [2026-09-09T07:29:25.663Z] Database connected.
+[INFO] [2026-09-09T07:29:25.696Z] Migrations executed successfully.
+[INFO] [2026-09-09T07:29:25.727Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-09T07:29:25.992Z] [KAFKA] Kafka Admin: Created missing topics: loan.overdue, due.paid, due.payment, due.created
+[INFO] [2026-09-09T07:29:25.992Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-09T07:29:26.000Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-09T07:29:26.011Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-09T07:29:29.717Z] Library Service running on http://localhost:3000
+[INFO] [2026-09-09T07:29:29.717Z] Swagger Docs: http://localhost:3000/docs
+[INFO] [2026-09-09T08:38:15.473Z] Redis Connected
+[INFO] [2026-09-09T08:38:15.661Z] Database connected.
+[INFO] [2026-09-09T08:38:15.696Z] Migrations executed successfully.
+[INFO] [2026-09-09T08:38:15.717Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-09T08:38:15.730Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-09T08:38:15.731Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-09T08:38:15.738Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-09T08:38:15.745Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-09T08:38:18.579Z] Library Service running on http://localhost:3000
+[INFO] [2026-09-09T08:38:18.579Z] Swagger Docs: http://localhost:3000/docs
+[INFO] [2026-09-09T08:38:57.686Z] Redis Connected
+[INFO] [2026-09-09T08:38:57.856Z] Database connected.
+[INFO] [2026-09-09T08:38:57.910Z] Migrations executed successfully.
+[INFO] [2026-09-09T08:38:57.937Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-09T08:38:57.962Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-09T08:38:57.964Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-09T08:38:57.974Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-09T08:38:57.986Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-09T08:39:01.045Z] Library Service running on http://localhost:3000
+[INFO] [2026-09-09T08:39:01.045Z] Swagger Docs: http://localhost:3000/docs
+[INFO] [2026-09-09T08:43:21.877Z] Redis Connected
+[INFO] [2026-09-09T08:43:22.124Z] Database connected.
+[INFO] [2026-09-09T08:43:22.165Z] Migrations executed successfully.
+[INFO] [2026-09-09T08:43:22.185Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-09T08:43:22.204Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-09T08:43:22.205Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-09T08:43:22.213Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-09T08:43:22.222Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-09T08:43:46.308Z] Library Service running on http://localhost:3000
+[INFO] [2026-09-09T08:43:46.309Z] Swagger Docs: http://localhost:3000/docs
+[INFO] [2026-09-09T08:44:48.179Z] Redis Connected
+[INFO] [2026-09-09T08:44:48.311Z] Database connected.
+[INFO] [2026-09-09T08:44:48.332Z] Migrations executed successfully.
+[INFO] [2026-09-09T08:44:48.352Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-09T08:44:48.371Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-09T08:44:48.372Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-09T08:44:48.379Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-09T08:44:48.388Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-09T08:45:11.406Z] Library Service running on http://localhost:3000
+[INFO] [2026-09-09T08:45:11.406Z] Swagger Docs: http://localhost:3000/docs
+[INFO] [2026-09-09T08:45:36.680Z] Redis Connected
+[INFO] [2026-09-09T08:45:36.858Z] Database connected.
+[INFO] [2026-09-09T08:45:36.878Z] Migrations executed successfully.
+[INFO] [2026-09-09T08:45:36.906Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-09T08:45:36.931Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-09T08:45:36.933Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-09T08:45:36.945Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-09T08:45:36.953Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-09T08:46:01.474Z] Library Service running on http://localhost:3000
+[INFO] [2026-09-09T08:46:01.475Z] Swagger Docs: http://localhost:3000/docs
+[INFO] [2026-09-09T08:46:35.401Z] Redis Connected
+[INFO] [2026-09-09T08:46:35.550Z] Database connected.
+[INFO] [2026-09-09T08:46:35.563Z] Migrations executed successfully.
+[INFO] [2026-09-09T08:46:35.581Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-09T08:46:35.601Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-09T08:46:35.603Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-09T08:46:35.612Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-09T08:46:35.619Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-09T08:47:01.535Z] Library Service running on http://localhost:3000
+[INFO] [2026-09-09T08:47:01.535Z] Swagger Docs: http://localhost:3000/docs
+[INFO] [2026-09-09T08:51:47.140Z] Redis Connected
+[INFO] [2026-09-09T08:51:47.282Z] Database connected.
+[INFO] [2026-09-09T08:51:47.297Z] Migrations executed successfully.
+[INFO] [2026-09-09T08:51:47.311Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-09T08:51:47.324Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-09T08:51:47.325Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-09T08:51:47.332Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-09T08:51:47.338Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-09T08:51:49.405Z] Redis Connected
+[INFO] [2026-09-09T08:51:49.546Z] Database connected.
+[INFO] [2026-09-09T08:51:49.559Z] Migrations executed successfully.
+[INFO] [2026-09-09T08:51:49.575Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-09T08:51:49.588Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-09T08:51:49.589Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-09T08:51:49.595Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-09T08:51:49.600Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-09T08:52:42.144Z] Library Service running on http://localhost:3000
+[INFO] [2026-09-09T08:52:42.145Z] Swagger Docs: http://localhost:3000/docs
+[INFO] [2026-09-09T09:11:39.112Z] AuthController: POST /login triggered
+[DEBUG] [2026-09-09T09:11:39.112Z] AuthService: Authenticating user login credentials {
+  "email": "admin@library.com"
+}
+[INFO] [2026-09-09T09:11:39.327Z] AuthService: Login token created {
+  "user_id": 1,
+  "role": "Admin"
+}
+[INFO] [2026-09-09T09:11:39.327Z] AuthController: Login succeeded {
+  "email": "admin@library.com"
+}
+[INFO] [2026-09-09T09:14:02.359Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-09T09:14:02.361Z] LoanController: POST /loans/issue triggered
+[DEBUG] [2026-09-09T09:14:02.362Z] LoanService: Checking if book issued {
+  "book_id": 10
+}
+[DEBUG] [2026-09-09T09:14:02.513Z] LoanService: Issued book lookup completed {
+  "book_id": 10,
+  "found": false
+}
+[DEBUG] [2026-09-09T09:14:02.513Z] LoanService: Issuing book {
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-09T09:14:02.530Z] LoanService: Book issued {
+  "loan_id": 16,
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-09T09:14:02.531Z] LoanController: Successfully issued book {
+  "loan_id": 16,
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-09T09:15:31.762Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-09T09:15:31.763Z] LoanController: POST /loans/return/:id triggered
+[DEBUG] [2026-09-09T09:15:31.764Z] LoanService: Returning issued book {
+  "loan_id": 16
+}
+[DEBUG] [2026-09-09T09:15:31.764Z] LoanService: Fetching issued loan {
+  "loan_id": 16
+}
+[DEBUG] [2026-09-09T09:15:31.905Z] LoanService: Loan lookup completed {
+  "loan_id": 16,
+  "found": true
+}
+[INFO] [2026-09-09T09:15:32.016Z] [KAFKA] Published 'loan.overdue' for Loan ID: 16
+[INFO] [2026-09-09T09:15:32.016Z] LoanService: Overdue return recorded and payment event published {
+  "loan_id": 16,
+  "overdueDays": 7
+}
+[INFO] [2026-09-09T09:15:32.016Z] LoanController: Book returned overdue; payment is pending {
+  "loan_id": 16
+}
+[DEBUG] [2026-09-09T09:15:32.322Z] [KAFKA] Received event on 'due.created' {
+  "due_id": "90b60fa1-b7dd-4b85-80de-a261c9fca746",
+  "loan_id": 16,
+  "user_id": 10,
+  "user_email": "user10@example.com",
+  "amount": 14
+}
+[INFO] [2026-09-09T09:15:32.322Z] [KAFKA] 'due.created' received for Loan ID: 16
+[INFO] [2026-09-09T09:15:32.330Z] [KAFKA] Successfully attached due_id (90b60fa1-b7dd-4b85-80de-a261c9fca746) to Loan ID: 16
+[INFO] [2026-09-09T09:15:46.333Z] Middleware: Evaluating request JWT authorization token status
+[DEBUG] [2026-09-09T09:15:46.333Z] LoanService: Initiating due payment for Loan ID {
+  "loanId": 16
+}
+[INFO] [2026-09-09T09:15:46.474Z] [KAFKA] Published 'due.payment' for Due ID: 90b60fa1-b7dd-4b85-80de-a261c9fca746
+[INFO] [2026-09-09T09:15:46.474Z] LoanService: Due payment event published {
+  "loanId": 16,
+  "due_id": "90b60fa1-b7dd-4b85-80de-a261c9fca746"
+}
+[INFO] [2026-09-09T09:15:46.475Z] LoanController: Loan due payment request submitted {
+  "loan_id": 16
+}
+[DEBUG] [2026-09-09T09:15:46.629Z] [KAFKA] Received event on 'due.paid' {
+  "due_id": "90b60fa1-b7dd-4b85-80de-a261c9fca746",
+  "amount": "14.00",
+  "loan_id": 16,
+  "user_id": 10,
+  "user_email": "user10@example.com"
+}
+[INFO] [2026-09-09T09:15:46.629Z] [KAFKA] 'due.paid' received for Loan ID: 16
+[INFO] [2026-09-09T09:15:46.638Z] [KAFKA] Loan ID 16 status updated to 'Returned'. Loan closed!
+[INFO] [2026-09-09T09:32:03.878Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-09T09:32:03.878Z] LoanController: POST /loans/issue triggered
+[DEBUG] [2026-09-09T09:32:03.878Z] LoanService: Checking if book issued {
+  "book_id": 10
+}
+[DEBUG] [2026-09-09T09:32:04.038Z] LoanService: Issued book lookup completed {
+  "book_id": 10,
+  "found": false
+}
+[DEBUG] [2026-09-09T09:32:04.038Z] LoanService: Issuing book {
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-09T09:32:04.041Z] LoanService: Book issued {
+  "loan_id": 17,
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-09T09:32:04.042Z] LoanController: Successfully issued book {
+  "loan_id": 17,
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-09T09:32:12.363Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-09T09:32:12.363Z] LoanController: POST /loans/return/:id triggered
+[DEBUG] [2026-09-09T09:32:12.364Z] LoanService: Returning issued book {
+  "loan_id": 17
+}
+[DEBUG] [2026-09-09T09:32:12.364Z] LoanService: Fetching issued loan {
+  "loan_id": 17
+}
+[DEBUG] [2026-09-09T09:32:12.369Z] LoanService: Loan lookup completed {
+  "loan_id": 17,
+  "found": true
+}
+[INFO] [2026-09-09T09:32:12.385Z] [KAFKA] Published 'loan.overdue' for Loan ID: 17
+[INFO] [2026-09-09T09:32:12.386Z] LoanService: Overdue return recorded and payment event published {
+  "loan_id": 17,
+  "overdueDays": 7
+}
+[INFO] [2026-09-09T09:32:12.386Z] LoanController: Book returned overdue; payment is pending {
+  "loan_id": 17
+}
+[INFO] [2026-09-09T09:36:48.524Z] Redis Connected
+[INFO] [2026-09-09T09:36:48.768Z] Database connected.
+[INFO] [2026-09-09T09:36:48.782Z] Migrations executed successfully.
+[INFO] [2026-09-09T09:36:48.795Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-09T09:36:48.807Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-09T09:36:48.808Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-09T09:36:48.814Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-09T09:36:48.820Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-09T09:36:51.857Z] Library Service running on http://localhost:3000
+[INFO] [2026-09-09T09:36:51.857Z] Swagger Docs: http://localhost:3000/docs
+[DEBUG] [2026-09-09T09:36:51.882Z] [KAFKA] Received event on 'due.created' {
+  "due_id": "5bcad22d-16e6-44c6-9208-0fa47e01d06f",
+  "loan_id": 17,
+  "user_id": 10,
+  "user_email": "user10@example.com",
+  "amount": 14
+}
+[INFO] [2026-09-09T09:36:51.882Z] [KAFKA] 'due.created' received for Loan ID: 17
+[INFO] [2026-09-09T09:36:51.895Z] [KAFKA] Successfully attached due_id (5bcad22d-16e6-44c6-9208-0fa47e01d06f) to Loan ID: 17
+[INFO] [2026-09-09T09:37:07.628Z] Middleware: Evaluating request JWT authorization token status
+[DEBUG] [2026-09-09T09:37:07.630Z] LoanService: Initiating due payment for Loan ID {
+  "loanId": 17
+}
+[INFO] [2026-09-09T09:37:07.792Z] [KAFKA] Published 'due.payment' for Due ID: 5bcad22d-16e6-44c6-9208-0fa47e01d06f
+[INFO] [2026-09-09T09:37:07.792Z] LoanService: Due payment event published {
+  "loanId": 17,
+  "due_id": "5bcad22d-16e6-44c6-9208-0fa47e01d06f"
+}
+[INFO] [2026-09-09T09:37:07.792Z] LoanController: Loan due payment request submitted {
+  "loan_id": 17
+}
+[INFO] [2026-09-09T09:42:25.129Z] Redis Connected
+[INFO] [2026-09-09T09:42:25.253Z] Database connected.
+[INFO] [2026-09-09T09:42:25.263Z] Migrations executed successfully.
+[INFO] [2026-09-09T09:42:25.275Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-09T09:42:25.286Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-09T09:42:25.286Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-09T09:42:25.292Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-09T09:42:25.298Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-09T09:42:28.328Z] Library Service running on http://localhost:3000
+[INFO] [2026-09-09T09:42:28.329Z] Swagger Docs: http://localhost:3000/docs
+[DEBUG] [2026-09-09T09:42:28.344Z] [KAFKA] Received event on 'due.paid' {
+  "due_id": "5bcad22d-16e6-44c6-9208-0fa47e01d06f",
+  "amount": "14.00",
+  "loan_id": 17,
+  "user_id": 10,
+  "user_email": "user10@example.com"
+}
+[INFO] [2026-09-09T09:42:28.345Z] [KAFKA] 'due.paid' received for Loan ID: 17
+[INFO] [2026-09-09T09:42:28.357Z] [KAFKA] Loan ID 17 status updated to 'Returned'. Loan closed!
+[INFO] [2026-09-09T09:53:19.018Z] Redis Connected
+[INFO] [2026-09-09T09:53:19.133Z] Redis Connected
+[INFO] [2026-09-09T09:53:19.299Z] Redis Connected
+[INFO] [2026-09-09T09:53:19.505Z] Redis Connected
+[INFO] [2026-09-09T09:53:19.792Z] Redis Connected
+[ERROR] [2026-09-09T09:53:20.106Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-09T09:53:20.471Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-09T09:53:20.878Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-09T09:53:21.341Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-09T09:53:21.856Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-09T09:53:22.424Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-09T09:53:23.034Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-09T09:53:23.703Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-09T09:53:24.408Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-09T09:53:25.172Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-09T09:53:25.981Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[ERROR] [2026-09-09T09:53:26.837Z] Redis Error: AggregateError [ECONNREFUSED]: 
+    at internalConnectMultiple (node:net:1339:18)
+    at afterConnectMultiple (node:net:1942:7)
+[INFO] [2026-09-09T10:26:08.613Z] Redis Connected
+[INFO] [2026-09-09T10:26:08.908Z] Database connected.
+[INFO] [2026-09-09T10:26:08.984Z] Migrations executed successfully.
+[INFO] [2026-09-09T10:26:09.020Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-09T10:26:09.043Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-09T10:26:09.044Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-09T10:26:09.052Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-09T10:26:09.057Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-09T10:26:12.198Z] Library Service running on http://localhost:3000
+[INFO] [2026-09-09T10:26:12.198Z] Swagger Docs: http://localhost:3000/docs
+[INFO] [2026-09-10T03:37:59.883Z] Redis Connected
+[INFO] [2026-09-10T03:38:00.009Z] Database connected.
+[INFO] [2026-09-10T03:38:00.049Z] Migrations executed successfully.
+[INFO] [2026-09-10T03:38:00.071Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-10T03:38:00.092Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-10T03:38:00.094Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-10T03:38:00.100Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-10T03:38:00.105Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-10T03:38:03.174Z] Library Service running on http://localhost:3000
+[INFO] [2026-09-10T03:38:03.174Z] Swagger Docs: http://localhost:3000/docs
+[INFO] [2026-09-10T04:31:46.449Z] BookController: GET /books triggered
+[DEBUG] [2026-09-10T04:31:46.449Z] BookService: Fetching all books
+[INFO] [2026-09-10T04:31:46.452Z] [CACHE MISS] Fetching Page 1 from PostgreSQL
+[INFO] [2026-09-10T04:31:46.620Z] BookService: Retrieved books from database {
+  "page": 1,
+  "limit": 10,
+  "count": 10,
+  "total": 13
+}
+[INFO] [2026-09-10T04:31:46.621Z] BookController: Successfully fetched books {
+  "count": 10,
+  "page": 1
+}
+[INFO] [2026-09-10T04:32:17.761Z] BookController: GET /books triggered
+[DEBUG] [2026-09-10T04:32:17.761Z] BookService: Fetching all books
+[INFO] [2026-09-10T04:32:17.763Z] [CACHE HIT] Paginated list retrieved for Page 1
+[INFO] [2026-09-10T04:32:17.763Z] BookController: Successfully fetched books {
+  "count": 10,
+  "page": 1
+}
+[INFO] [2026-09-10T04:32:27.656Z] BookController: GET /books triggered
+[DEBUG] [2026-09-10T04:32:27.656Z] BookService: Fetching all books
+[INFO] [2026-09-10T04:32:27.657Z] [CACHE HIT] Paginated list retrieved for Page 1
+[INFO] [2026-09-10T04:32:27.657Z] BookController: Successfully fetched books {
+  "count": 10,
+  "page": 1
+}
+[INFO] [2026-09-10T06:21:56.056Z] Redis Connected
+[INFO] [2026-09-10T06:21:56.163Z] Database connected.
+[INFO] [2026-09-10T06:21:56.177Z] Migrations executed successfully.
+[INFO] [2026-09-10T06:21:56.191Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-10T06:21:56.203Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-10T06:21:56.203Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-10T06:21:56.209Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-10T06:21:56.214Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-10T06:22:22.591Z] Library Service running on http://localhost:3000
+[INFO] [2026-09-10T06:22:22.591Z] Swagger Docs: http://localhost:3000/docs
+[INFO] [2026-09-10T07:17:02.883Z] Redis Connected
+[INFO] [2026-09-10T07:17:03.032Z] Database connected.
+[INFO] [2026-09-10T07:17:03.048Z] Migrations executed successfully.
+[INFO] [2026-09-10T07:17:03.066Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-10T07:17:03.083Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-10T07:17:03.084Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-10T07:17:03.091Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-10T07:17:03.097Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-10T07:17:06.139Z] Library Service running on http://localhost:3000
+[INFO] [2026-09-10T07:17:06.139Z] Swagger Docs: http://localhost:3000/docs
+[INFO] [2026-09-10T07:36:58.164Z] Redis Connected
+[INFO] [2026-09-10T07:36:58.295Z] Database connected.
+[INFO] [2026-09-10T07:36:58.318Z] Migrations executed successfully.
+[INFO] [2026-09-10T07:36:58.329Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-10T07:36:58.339Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-10T07:36:58.339Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-10T07:36:58.344Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-10T07:36:58.348Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-10T07:37:06.681Z] Redis Connected
+[INFO] [2026-09-10T07:37:06.820Z] Database connected.
+[INFO] [2026-09-10T07:37:06.827Z] Migrations executed successfully.
+[INFO] [2026-09-10T07:37:06.837Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-10T07:37:06.844Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-10T07:37:06.845Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-10T07:37:06.849Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-10T07:37:06.853Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-10T07:37:21.760Z] Library Service running on http://localhost:3000
+[INFO] [2026-09-10T07:37:21.760Z] Swagger Docs: http://localhost:3000/docs
+[INFO] [2026-09-10T08:47:25.126Z] Redis Connected
+[INFO] [2026-09-10T08:47:25.345Z] Database connected.
+[INFO] [2026-09-10T08:47:25.379Z] Migrations executed successfully.
+[INFO] [2026-09-10T08:47:25.391Z] [KAFKA] Kafka Admin: Connected successfully.
+[INFO] [2026-09-10T08:47:25.404Z] [KAFKA] Kafka Admin: All required topics already exist.
+[INFO] [2026-09-10T08:47:25.405Z] [KAFKA] Kafka Admin: Disconnected.
+[INFO] [2026-09-10T08:47:25.412Z] [KAFKA] Kafka Producer Connected
+[INFO] [2026-09-10T08:47:25.419Z] [KAFKA] Kafka Consumer Connected
+[INFO] [2026-09-10T08:47:33.900Z] Library Service running on http://localhost:3000
+[INFO] [2026-09-10T08:47:33.900Z] Swagger Docs: http://localhost:3000/docs
+[INFO] [2026-09-10T08:49:35.406Z] AuthController: POST /login triggered
+[DEBUG] [2026-09-10T08:49:35.406Z] AuthService: Authenticating user login credentials {
+  "email": "admin@library.com"
+}
+[INFO] [2026-09-10T08:49:35.645Z] AuthService: Login token created {
+  "user_id": 1,
+  "role": "Admin"
+}
+[INFO] [2026-09-10T08:49:35.645Z] AuthController: Login succeeded {
+  "email": "admin@library.com"
+}
+[INFO] [2026-09-10T08:50:05.282Z] BookController: GET /books/:id triggered {
+  "params": {
+    "id": "10"
+  }
+}
+[INFO] [2026-09-10T08:50:05.283Z] BookController: resolveBookFromParams called {
+  "params": {
+    "id": "10"
+  }
+}
+[DEBUG] [2026-09-10T08:50:05.283Z] BookService: Fetching book by id {
+  "book_id": 10
+}
+[DEBUG] [2026-09-10T08:50:05.284Z] [CACHE MISS] Fetching Book ID 10 from PostgreSQL
+[DEBUG] [2026-09-10T08:50:05.421Z] BookService: Book lookup completed {
+  "book_id": 10,
+  "found": true
+}
+[INFO] [2026-09-10T08:50:05.423Z] BookController: Successfully fetched book by ID {
+  "book_id": 10
+}
+[INFO] [2026-09-10T08:51:15.957Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-10T08:51:15.963Z] LoanController: POST /loans/issue triggered
+[DEBUG] [2026-09-10T08:51:15.964Z] LoanService: Checking if book issued {
+  "book_id": 10
+}
+[DEBUG] [2026-09-10T08:51:16.107Z] LoanService: Issued book lookup completed {
+  "book_id": 10,
+  "found": false
+}
+[DEBUG] [2026-09-10T08:51:16.107Z] LoanService: Issuing book {
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-10T08:51:16.123Z] LoanService: Book issued {
+  "loan_id": 18,
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-10T08:51:16.123Z] LoanController: Successfully issued book {
+  "loan_id": 18,
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-10T08:51:40.330Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-10T08:51:40.331Z] LoanController: GET /loans/:id triggered
+[DEBUG] [2026-09-10T08:51:40.331Z] LoanService: Fetching issued loan {
+  "loan_id": 18
+}
+[DEBUG] [2026-09-10T08:51:40.486Z] LoanService: Loan lookup completed {
+  "loan_id": 18,
+  "found": true
+}
+[INFO] [2026-09-10T08:51:40.486Z] LoanController: Successfully fetched issued book {
+  "loan_id": 18
+}
+[INFO] [2026-09-10T08:56:37.350Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-10T08:56:37.351Z] LoanController: POST /loans/return/:id triggered
+[DEBUG] [2026-09-10T08:56:37.354Z] LoanService: Returning issued book {
+  "loan_id": 18
+}
+[DEBUG] [2026-09-10T08:56:37.355Z] LoanService: Fetching issued loan {
+  "loan_id": 18
+}
+[DEBUG] [2026-09-10T08:56:37.500Z] LoanService: Loan lookup completed {
+  "loan_id": 18,
+  "found": true
+}
+[WARN] [2026-09-10T08:56:38.453Z] [KAFKA] Publish failed for loan.overdue; retrying {
+  "attempt": 1,
+  "nextAttempt": 2,
+  "delayMs": 500,
+  "error": {
+    "name": "KafkaJSNonRetriableError",
+    "retriable": false
+  }
+}
+[WARN] [2026-09-10T08:56:40.088Z] [KAFKA] Publish failed for loan.overdue; retrying {
+  "attempt": 2,
+  "nextAttempt": 3,
+  "delayMs": 1000,
+  "error": {
+    "name": "KafkaJSNonRetriableError",
+    "retriable": false
+  }
+}
+[WARN] [2026-09-10T08:56:42.074Z] [KAFKA] Publish failed for loan.overdue; retrying {
+  "attempt": 3,
+  "nextAttempt": 4,
+  "delayMs": 2000,
+  "error": {
+    "name": "KafkaJSNonRetriableError",
+    "retriable": false
+  }
+}
+[ERROR] [2026-09-10T08:56:44.971Z] [KAFKA] Failed to publish loan.overdue after 4 attempts KafkaJSNonRetriableError: Connection error: 
+    at C:\Users\alviya.sunny\Training\library-api\library-service\node_modules\kafkajs\src\retry\index.js:55:18
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[ERROR] [2026-09-10T08:56:44.971Z] LoanController: Error returning issued book {
+  "error": {
+    "name": "KafkaJSNonRetriableError",
+    "retriable": false
+  }
+}
+[INFO] [2026-09-10T08:58:24.707Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-10T08:58:24.707Z] LoanController: POST /loans/return/:id triggered
+[DEBUG] [2026-09-10T08:58:24.707Z] LoanService: Returning issued book {
+  "loan_id": 18
+}
+[DEBUG] [2026-09-10T08:58:24.708Z] LoanService: Fetching issued loan {
+  "loan_id": 18
+}
+[DEBUG] [2026-09-10T08:58:24.855Z] LoanService: Loan lookup completed {
+  "loan_id": 18,
+  "found": true
+}
+[INFO] [2026-09-10T08:58:24.909Z] [KAFKA] Published 'loan.overdue' for Loan ID: 18
+[INFO] [2026-09-10T08:58:24.909Z] LoanService: Overdue return recorded and payment event published {
+  "loan_id": 18,
+  "overdueDays": 8
+}
+[INFO] [2026-09-10T08:58:24.910Z] LoanController: Book returned overdue; payment is pending {
+  "loan_id": 18
+}
+[DEBUG] [2026-09-10T08:58:25.131Z] [KAFKA] Received event on 'due.created' {
+  "due_id": "23835180-b82b-4061-8436-e4baae3b2d50",
+  "loan_id": 18,
+  "user_id": 10,
+  "user_email": "user10@example.com",
+  "amount": 16
+}
+[INFO] [2026-09-10T08:58:25.131Z] [KAFKA] 'due.created' received for Loan ID: 18
+[INFO] [2026-09-10T08:58:25.137Z] [KAFKA] Successfully attached due_id (23835180-b82b-4061-8436-e4baae3b2d50) to Loan ID: 18
+[INFO] [2026-09-10T09:13:24.998Z] Middleware: Evaluating request JWT authorization token status
+[DEBUG] [2026-09-10T09:13:25.002Z] LoanService: Initiating due payment for Loan ID {
+  "loanId": 18
+}
+[INFO] [2026-09-10T09:13:25.219Z] [KAFKA] Published 'due.payment' for Due ID: 23835180-b82b-4061-8436-e4baae3b2d50
+[INFO] [2026-09-10T09:13:25.220Z] LoanService: Due payment event published {
+  "loanId": 18,
+  "due_id": "23835180-b82b-4061-8436-e4baae3b2d50"
+}
+[INFO] [2026-09-10T09:13:25.221Z] LoanController: Loan due payment request submitted {
+  "loan_id": 18
+}
+[DEBUG] [2026-09-10T09:13:25.504Z] [KAFKA] Received event on 'due.paid' {
+  "due_id": "23835180-b82b-4061-8436-e4baae3b2d50",
+  "amount": "16.00",
+  "loan_id": 18,
+  "user_id": 10,
+  "user_email": "user10@example.com"
+}
+[INFO] [2026-09-10T09:13:25.505Z] [KAFKA] 'due.paid' received for Loan ID: 18
+[INFO] [2026-09-10T09:13:25.517Z] [KAFKA] Loan ID 18 status updated to 'Returned'. Loan closed!
+[INFO] [2026-09-10T09:15:19.930Z] BookController: GET /books triggered
+[DEBUG] [2026-09-10T09:15:19.937Z] BookService: Fetching all books
+[INFO] [2026-09-10T09:15:19.949Z] [CACHE MISS] Fetching Page 1 from PostgreSQL
+[INFO] [2026-09-10T09:15:20.135Z] BookService: Retrieved books from database {
+  "page": 1,
+  "limit": 10,
+  "count": 10,
+  "total": 13
+}
+[INFO] [2026-09-10T09:15:20.137Z] BookController: Successfully fetched books {
+  "count": 10,
+  "page": 1
+}
+[INFO] [2026-09-10T09:15:45.133Z] BookController: GET /books triggered
+[DEBUG] [2026-09-10T09:15:45.134Z] BookService: Fetching all books
+[INFO] [2026-09-10T09:15:45.135Z] [CACHE HIT] Paginated list retrieved for Page 1
+[INFO] [2026-09-10T09:15:45.135Z] BookController: Successfully fetched books {
+  "count": 10,
+  "page": 1
+}
+[INFO] [2026-09-10T09:17:38.039Z] BookController: GET /books triggered
+[DEBUG] [2026-09-10T09:17:38.040Z] BookService: Fetching all books
+[INFO] [2026-09-10T09:17:38.042Z] [CACHE HIT] Paginated list retrieved for Page 1
+[INFO] [2026-09-10T09:17:38.043Z] BookController: Successfully fetched books {
+  "count": 10,
+  "page": 1
+}
+[INFO] [2026-09-10T09:17:53.952Z] BookController: GET /books triggered
+[DEBUG] [2026-09-10T09:17:53.953Z] BookService: Fetching all books
+[INFO] [2026-09-10T09:17:53.955Z] [CACHE MISS] Fetching Page 2 from PostgreSQL
+[INFO] [2026-09-10T09:17:54.157Z] BookService: Retrieved books from database {
+  "page": 2,
+  "limit": 10,
+  "count": 3,
+  "total": 13
+}
+[INFO] [2026-09-10T09:17:54.159Z] BookController: Successfully fetched books {
+  "count": 3,
+  "page": 2
+}
+[INFO] [2026-09-10T09:18:43.339Z] BookController: GET /books triggered
+[DEBUG] [2026-09-10T09:18:43.339Z] BookService: Fetching all books
+[INFO] [2026-09-10T09:18:43.340Z] [CACHE MISS] Fetching Page 2 from PostgreSQL
+[INFO] [2026-09-10T09:18:43.495Z] BookService: Retrieved books from database {
+  "page": 2,
+  "limit": 15,
+  "count": 0,
+  "total": 13
+}
+[INFO] [2026-09-10T09:18:43.497Z] BookController: No books found for page {
+  "page": 2,
+  "limit": 15
+}
+[INFO] [2026-09-10T09:23:49.996Z] BookController: GET /books triggered
+[DEBUG] [2026-09-10T09:23:49.997Z] BookService: Fetching all books
+[INFO] [2026-09-10T09:23:49.999Z] [CACHE MISS] Fetching Page 1 from PostgreSQL
+[INFO] [2026-09-10T09:23:50.204Z] BookService: Retrieved books from database {
+  "page": 1,
+  "limit": 15,
+  "count": 13,
+  "total": 13
+}
+[INFO] [2026-09-10T09:23:50.206Z] BookController: Successfully fetched books {
+  "count": 13,
+  "page": 1
+}
+[INFO] [2026-09-10T09:24:03.483Z] BookController: GET /books triggered
+[DEBUG] [2026-09-10T09:24:03.484Z] BookService: Fetching all books
+[INFO] [2026-09-10T09:24:03.485Z] [CACHE MISS] Fetching Page 1 from PostgreSQL
+[INFO] [2026-09-10T09:24:03.666Z] BookService: Retrieved books from database {
+  "page": 1,
+  "limit": 10,
+  "count": 10,
+  "total": 13
+}
+[INFO] [2026-09-10T09:24:03.667Z] BookController: Successfully fetched books {
+  "count": 10,
+  "page": 1
+}
+[INFO] [2026-09-10T09:24:24.687Z] BookController: GET /books triggered
+[DEBUG] [2026-09-10T09:24:24.688Z] BookService: Fetching all books
+[INFO] [2026-09-10T09:24:24.690Z] [CACHE MISS] Fetching Page 1 from PostgreSQL
+[INFO] [2026-09-10T09:24:24.901Z] BookService: Retrieved books from database {
+  "page": 1,
+  "limit": 1,
+  "count": 1,
+  "total": 13
+}
+[INFO] [2026-09-10T09:24:24.903Z] BookController: Successfully fetched books {
+  "count": 1,
+  "page": 1
+}
+[INFO] [2026-09-10T09:26:02.588Z] BookController: GET /books triggered
+[DEBUG] [2026-09-10T09:26:02.589Z] BookService: Fetching all books
+[INFO] [2026-09-10T09:26:02.590Z] [CACHE MISS] Fetching Page 10000 from PostgreSQL
+[INFO] [2026-09-10T09:26:02.805Z] BookService: Retrieved books from database {
+  "page": 10000,
+  "limit": 1,
+  "count": 0,
+  "total": 13
+}
+[INFO] [2026-09-10T09:26:02.807Z] BookController: No books found for page {
+  "page": 10000,
+  "limit": 1
+}
+[INFO] [2026-09-10T09:29:14.331Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-10T09:29:14.337Z] LoanController: POST /loans/issue triggered
+[DEBUG] [2026-09-10T09:29:14.337Z] LoanService: Checking if book issued {
+  "book_id": 10
+}
+[DEBUG] [2026-09-10T09:29:14.578Z] LoanService: Issued book lookup completed {
+  "book_id": 10,
+  "found": false
+}
+[DEBUG] [2026-09-10T09:29:14.579Z] LoanService: Issuing book {
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-10T09:29:14.598Z] LoanService: Book issued {
+  "loan_id": 19,
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-10T09:29:14.599Z] LoanController: Successfully issued book {
+  "loan_id": 19,
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-10T09:29:42.539Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-10T09:29:42.540Z] LoanController: POST /loans/return/:id triggered
+[DEBUG] [2026-09-10T09:29:42.540Z] LoanService: Returning issued book {
+  "loan_id": 19
+}
+[DEBUG] [2026-09-10T09:29:42.541Z] LoanService: Fetching issued loan {
+  "loan_id": 19
+}
+[DEBUG] [2026-09-10T09:29:42.728Z] LoanService: Loan lookup completed {
+  "loan_id": 19,
+  "found": true
+}
+[INFO] [2026-09-10T09:29:42.748Z] [KAFKA] Published 'loan.overdue' for Loan ID: 19
+[INFO] [2026-09-10T09:29:42.748Z] LoanService: Overdue return recorded and payment event published {
+  "loan_id": 19,
+  "overdueDays": 8
+}
+[INFO] [2026-09-10T09:29:42.748Z] LoanController: Book returned overdue; payment is pending {
+  "loan_id": 19
+}
+[INFO] [2026-09-10T09:33:43.998Z] Middleware: Evaluating request JWT authorization token status
+[DEBUG] [2026-09-10T09:33:43.999Z] LoanService: Initiating due payment for Loan ID {
+  "loanId": 19
+}
+[WARN] [2026-09-10T09:33:44.184Z] LoanService: Due payment rejected because due ID is missing {
+  "loanId": 19
+}
+[ERROR] [2026-09-10T09:33:44.185Z] LoanController: Error paying loan due {
+  "loan_id": "19",
+  "error": {}
+}
+[DEBUG] [2026-09-10T09:34:33.662Z] [KAFKA] Received event on 'due.created' {
+  "due_id": "59394539-0564-4286-812c-cad983ca9879",
+  "loan_id": 19,
+  "user_id": 10,
+  "user_email": "user10@example.com",
+  "amount": 16
+}
+[INFO] [2026-09-10T09:34:33.663Z] [KAFKA] 'due.created' received for Loan ID: 19
+[INFO] [2026-09-10T09:34:33.833Z] [KAFKA] Successfully attached due_id (59394539-0564-4286-812c-cad983ca9879) to Loan ID: 19
+[INFO] [2026-09-10T09:34:52.845Z] Middleware: Evaluating request JWT authorization token status
+[DEBUG] [2026-09-10T09:34:52.845Z] LoanService: Initiating due payment for Loan ID {
+  "loanId": 19
+}
+[INFO] [2026-09-10T09:34:53.042Z] [KAFKA] Published 'due.payment' for Due ID: 59394539-0564-4286-812c-cad983ca9879
+[INFO] [2026-09-10T09:34:53.043Z] LoanService: Due payment event published {
+  "loanId": 19,
+  "due_id": "59394539-0564-4286-812c-cad983ca9879"
+}
+[INFO] [2026-09-10T09:34:53.044Z] LoanController: Loan due payment request submitted {
+  "loan_id": 19
+}
+[DEBUG] [2026-09-10T09:34:53.281Z] [KAFKA] Received event on 'due.paid' {
+  "due_id": "59394539-0564-4286-812c-cad983ca9879",
+  "amount": "16.00",
+  "loan_id": 19,
+  "user_id": 10,
+  "user_email": "user10@example.com"
+}
+[INFO] [2026-09-10T09:34:53.282Z] [KAFKA] 'due.paid' received for Loan ID: 19
+[INFO] [2026-09-10T09:34:53.317Z] [KAFKA] Loan ID 19 status updated to 'Returned'. Loan closed!
+[INFO] [2026-09-10T09:38:36.716Z] BookController: GET /books/:id triggered {
+  "params": {
+    "id": "10"
+  }
+}
+[INFO] [2026-09-10T09:38:36.717Z] BookController: resolveBookFromParams called {
+  "params": {
+    "id": "10"
+  }
+}
+[DEBUG] [2026-09-10T09:38:36.717Z] BookService: Fetching book by id {
+  "book_id": 10
+}
+[DEBUG] [2026-09-10T09:38:36.719Z] [CACHE MISS] Fetching Book ID 10 from PostgreSQL
+[DEBUG] [2026-09-10T09:38:36.899Z] BookService: Book lookup completed {
+  "book_id": 10,
+  "found": true
+}
+[INFO] [2026-09-10T09:38:36.901Z] BookController: Successfully fetched book by ID {
+  "book_id": 10
+}
+[INFO] [2026-09-10T09:42:21.727Z] BookController: GET /books/:id triggered {
+  "params": {
+    "id": "4"
+  }
+}
+[INFO] [2026-09-10T09:42:21.727Z] BookController: resolveBookFromParams called {
+  "params": {
+    "id": "4"
+  }
+}
+[DEBUG] [2026-09-10T09:42:21.727Z] BookService: Fetching book by id {
+  "book_id": 4
+}
+[DEBUG] [2026-09-10T09:42:21.731Z] [CACHE MISS] Fetching Book ID 4 from PostgreSQL
+[DEBUG] [2026-09-10T09:42:21.913Z] BookService: Book lookup completed {
+  "book_id": 4,
+  "found": true
+}
+[INFO] [2026-09-10T09:42:21.915Z] BookController: Successfully fetched book by ID {
+  "book_id": 4
+}
+[INFO] [2026-09-10T09:42:40.650Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-10T09:42:40.652Z] BookController: PUT /books/:id triggered {
+  "params": {
+    "id": "4"
+  },
+  "body": {
+    "publishedYear": 0
+  }
+}
+[INFO] [2026-09-10T09:42:40.654Z] BookController: resolveBookFromParams called {
+  "params": {
+    "id": "4"
+  }
+}
+[DEBUG] [2026-09-10T09:42:40.654Z] BookService: Fetching book by id {
+  "book_id": 4
+}
+[DEBUG] [2026-09-10T09:42:40.656Z] [CACHE HIT] Book ID 4 retrieved from Redis
+[DEBUG] [2026-09-10T09:42:40.658Z] BookService: Updating book {
+  "book_id": 4,
+  "updates": {
+    "publishedYear": 0
+  }
+}
+[INFO] [2026-09-10T09:42:40.867Z] [CACHE INVALIDATED] Removed key book:4 from Redis
+[INFO] [2026-09-10T09:42:40.872Z] BookService: Book updated {
+  "book_id": 4
+}
+[INFO] [2026-09-10T09:42:40.873Z] BookController: Successfully updated book {
+  "book_id": 4
+}
+[INFO] [2026-09-10T09:42:47.199Z] BookController: GET /books/:id triggered {
+  "params": {
+    "id": "4"
+  }
+}
+[INFO] [2026-09-10T09:42:47.200Z] BookController: resolveBookFromParams called {
+  "params": {
+    "id": "4"
+  }
+}
+[DEBUG] [2026-09-10T09:42:47.200Z] BookService: Fetching book by id {
+  "book_id": 4
+}
+[DEBUG] [2026-09-10T09:42:47.201Z] [CACHE MISS] Fetching Book ID 4 from PostgreSQL
+[DEBUG] [2026-09-10T09:42:47.204Z] BookService: Book lookup completed {
+  "book_id": 4,
+  "found": true
+}
+[INFO] [2026-09-10T09:42:47.207Z] BookController: Successfully fetched book by ID {
+  "book_id": 4
+}
+[INFO] [2026-09-10T09:43:06.030Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-10T09:43:06.031Z] BookController: PUT /books/:id triggered {
+  "params": {
+    "id": "4"
+  },
+  "body": {
+    "publishedYear": 1
+  }
+}
+[INFO] [2026-09-10T09:43:06.032Z] BookController: resolveBookFromParams called {
+  "params": {
+    "id": "4"
+  }
+}
+[DEBUG] [2026-09-10T09:43:06.039Z] BookService: Fetching book by id {
+  "book_id": 4
+}
+[DEBUG] [2026-09-10T09:43:06.046Z] [CACHE HIT] Book ID 4 retrieved from Redis
+[DEBUG] [2026-09-10T09:43:06.048Z] BookService: Updating book {
+  "book_id": 4,
+  "updates": {
+    "publishedYear": 1
+  }
+}
+[INFO] [2026-09-10T09:43:06.243Z] [CACHE INVALIDATED] Removed key book:4 from Redis
+[INFO] [2026-09-10T09:43:06.245Z] BookService: Book updated {
+  "book_id": 4
+}
+[INFO] [2026-09-10T09:43:06.246Z] BookController: Successfully updated book {
+  "book_id": 4
+}
+[INFO] [2026-09-10T09:43:11.209Z] BookController: GET /books/:id triggered {
+  "params": {
+    "id": "4"
+  }
+}
+[INFO] [2026-09-10T09:43:11.209Z] BookController: resolveBookFromParams called {
+  "params": {
+    "id": "4"
+  }
+}
+[DEBUG] [2026-09-10T09:43:11.210Z] BookService: Fetching book by id {
+  "book_id": 4
+}
+[DEBUG] [2026-09-10T09:43:11.212Z] [CACHE MISS] Fetching Book ID 4 from PostgreSQL
+[DEBUG] [2026-09-10T09:43:11.214Z] BookService: Book lookup completed {
+  "book_id": 4,
+  "found": true
+}
+[INFO] [2026-09-10T09:43:11.217Z] BookController: Successfully fetched book by ID {
+  "book_id": 4
+}
+[INFO] [2026-09-10T09:43:22.081Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-10T09:43:22.083Z] BookController: PUT /books/:id triggered {
+  "params": {
+    "id": "4"
+  },
+  "body": {
+    "publishedYear": null
+  }
+}
+[INFO] [2026-09-10T09:43:22.083Z] BookController: resolveBookFromParams called {
+  "params": {
+    "id": "4"
+  }
+}
+[DEBUG] [2026-09-10T09:43:22.084Z] BookService: Fetching book by id {
+  "book_id": 4
+}
+[DEBUG] [2026-09-10T09:43:22.086Z] [CACHE HIT] Book ID 4 retrieved from Redis
+[DEBUG] [2026-09-10T09:43:22.087Z] BookService: Updating book {
+  "book_id": 4,
+  "updates": {
+    "publishedYear": 0
+  }
+}
+[INFO] [2026-09-10T09:43:22.280Z] [CACHE INVALIDATED] Removed key book:4 from Redis
+[INFO] [2026-09-10T09:43:22.281Z] BookService: Book updated {
+  "book_id": 4
+}
+[INFO] [2026-09-10T09:43:22.282Z] BookController: Successfully updated book {
+  "book_id": 4
+}
+[INFO] [2026-09-10T09:43:28.625Z] BookController: GET /books/:id triggered {
+  "params": {
+    "id": "4"
+  }
+}
+[INFO] [2026-09-10T09:43:28.626Z] BookController: resolveBookFromParams called {
+  "params": {
+    "id": "4"
+  }
+}
+[DEBUG] [2026-09-10T09:43:28.626Z] BookService: Fetching book by id {
+  "book_id": 4
+}
+[DEBUG] [2026-09-10T09:43:28.627Z] [CACHE MISS] Fetching Book ID 4 from PostgreSQL
+[DEBUG] [2026-09-10T09:43:28.630Z] BookService: Book lookup completed {
+  "book_id": 4,
+  "found": true
+}
+[INFO] [2026-09-10T09:43:28.632Z] BookController: Successfully fetched book by ID {
+  "book_id": 4
+}
+[INFO] [2026-09-10T09:54:04.561Z] Middleware: Evaluating request JWT authorization token status
+[ERROR] [2026-09-10T09:54:04.562Z] Middleware: Token parsing or validation failure
+[INFO] [2026-09-10T09:54:12.395Z] AuthController: POST /login triggered
+[DEBUG] [2026-09-10T09:54:12.395Z] AuthService: Authenticating user login credentials {
+  "email": "admin@library.com"
+}
+[INFO] [2026-09-10T09:54:12.814Z] AuthService: Login token created {
+  "user_id": 1,
+  "role": "Admin"
+}
+[INFO] [2026-09-10T09:54:12.815Z] AuthController: Login succeeded {
+  "email": "admin@library.com"
+}
+[INFO] [2026-09-10T09:54:37.451Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-10T09:54:37.473Z] LoanController: POST /loans/issue triggered
+[DEBUG] [2026-09-10T09:54:37.474Z] LoanService: Checking if book issued {
+  "book_id": 10
+}
+[DEBUG] [2026-09-10T09:54:37.698Z] LoanService: Issued book lookup completed {
+  "book_id": 10,
+  "found": false
+}
+[DEBUG] [2026-09-10T09:54:37.699Z] LoanService: Issuing book {
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-10T09:54:37.719Z] LoanService: Book issued {
+  "loan_id": 20,
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-10T09:54:37.721Z] LoanController: Successfully issued book {
+  "loan_id": 20,
+  "user_id": 10,
+  "book_id": 10
+}
+[INFO] [2026-09-10T09:54:54.081Z] Middleware: Evaluating request JWT authorization token status
+[INFO] [2026-09-10T09:54:54.082Z] LoanController: POST /loans/return/:id triggered
+[DEBUG] [2026-09-10T09:54:54.082Z] LoanService: Returning issued book {
+  "loan_id": 20
+}
+[DEBUG] [2026-09-10T09:54:54.083Z] LoanService: Fetching issued loan {
+  "loan_id": 20
+}
+[DEBUG] [2026-09-10T09:54:54.257Z] LoanService: Loan lookup completed {
+  "loan_id": 20,
+  "found": true
+}
+[INFO] [2026-09-10T09:54:54.282Z] [KAFKA] Published 'loan.overdue' for Loan ID: 20
+[INFO] [2026-09-10T09:54:54.282Z] LoanService: Overdue return recorded and payment event published {
+  "loan_id": 20,
+  "overdueDays": 8
+}
+[INFO] [2026-09-10T09:54:54.282Z] LoanController: Book returned overdue; payment is pending {
+  "loan_id": 20
+}
+[DEBUG] [2026-09-10T09:54:54.461Z] [KAFKA] Received event on 'due.created' {
+  "due_id": "ef24ba28-bed6-4845-9216-dbf9690335e8",
+  "loan_id": 20,
+  "user_id": 10,
+  "user_email": "user10@example.com",
+  "amount": 16
+}
+[INFO] [2026-09-10T09:54:54.461Z] [KAFKA] 'due.created' received for Loan ID: 20
+[INFO] [2026-09-10T09:54:54.480Z] [KAFKA] Successfully attached due_id (ef24ba28-bed6-4845-9216-dbf9690335e8) to Loan ID: 20
+[INFO] [2026-09-10T10:31:55.075Z] Middleware: Evaluating request JWT authorization token status
+[DEBUG] [2026-09-10T10:31:55.076Z] LoanService: Initiating due payment for Loan ID {
+  "loanId": 20
+}
+[INFO] [2026-09-10T10:31:55.249Z] [KAFKA] Published 'due.payment' for Due ID: ef24ba28-bed6-4845-9216-dbf9690335e8
+[INFO] [2026-09-10T10:31:55.249Z] LoanService: Due payment event published {
+  "loanId": 20,
+  "due_id": "ef24ba28-bed6-4845-9216-dbf9690335e8"
+}
+[INFO] [2026-09-10T10:31:55.249Z] LoanController: Loan due payment request submitted {
+  "loan_id": 20
+}
+[INFO] [2026-09-10T10:33:09.410Z] Middleware: Evaluating request JWT authorization token status
+[DEBUG] [2026-09-10T10:33:09.411Z] LoanService: Initiating due payment for Loan ID {
+  "loanId": 20
+}
+[INFO] [2026-09-10T10:33:09.577Z] [KAFKA] Published 'due.payment' for Due ID: ef24ba28-bed6-4845-9216-dbf9690335e8
+[INFO] [2026-09-10T10:33:09.578Z] LoanService: Due payment event published {
+  "loanId": 20,
+  "due_id": "ef24ba28-bed6-4845-9216-dbf9690335e8"
+}
+[INFO] [2026-09-10T10:33:09.578Z] LoanController: Loan due payment request submitted {
+  "loan_id": 20
+}
+[DEBUG] [2026-09-10T10:33:55.551Z] [KAFKA] Received event on 'due.paid' {
+  "due_id": "ef24ba28-bed6-4845-9216-dbf9690335e8",
+  "amount": "16.00",
+  "loan_id": 20,
+  "user_id": 10,
+  "user_email": "user10@example.com"
+}
+[INFO] [2026-09-10T10:33:55.552Z] [KAFKA] 'due.paid' received for Loan ID: 20
+[INFO] [2026-09-10T10:33:55.697Z] [KAFKA] Loan ID 20 status updated to 'Returned'. Loan closed!

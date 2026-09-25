@@ -180,3 +180,25 @@ DataSource of TypeORM options:
         'ignore' - skips undefined properties
         'throw' (default) - throws an error
         Example: invalidWhereValuesBehavior: { null: 'sql-null', undefined: 'ignore' }.
+
+Old config.alloy:
+    // Discover and tail log files from your local microservice log folders
+    local.file_match "microservice_logs" {
+    path_targets = [
+        { "__path__" = "./library-service/logs/*.log", "service" = "library-service" },
+        { "__path__" = "./payment-service1/logs/*.log", "service" = "payment-service" },
+        { "__path__" = "./notification-service/logs/*.log", "service" = "notification-service" },
+    ]
+    }
+
+    loki.source.file "log_scraper" {
+    targets    = local.file_match.microservice_logs.targets
+    forward_to = [loki.write.local_loki.receiver]
+    }
+
+    // Push logs directly to Loki
+    loki.write "local_loki" {
+    endpoint {
+        url = "http://localhost:3100/loki/api/v1/push"
+    }
+    }

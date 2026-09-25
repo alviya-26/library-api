@@ -1,0 +1,514 @@
+[INFO] [2026-08-11T10:02:57.480Z] Database Connected
+[ERROR] [2026-08-11T10:02:58.609Z] Kafka Admin Error during topic setup: KafkaJSNonRetriableError
+  Caused by: KafkaJSConnectionError: Connection error: 
+    at Socket.onError (C:\Users\alviya.sunny\Training\library-api\payment-service1\node_modules\kafkajs\src\network\connection.js:210:23)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[WARN] [2026-08-11T10:02:59.469Z] Kafka unavailable. Running app without messaging.
+[WARN] [2026-08-11T10:03:00.294Z] Consumer subscription failed. Retrying in 2 seconds... (3 retries left)
+[WARN] [2026-08-11T10:03:03.426Z] Consumer subscription failed. Retrying in 2 seconds... (2 retries left)
+[WARN] [2026-08-11T10:03:06.578Z] Consumer subscription failed. Retrying in 2 seconds... (1 retries left)
+[ERROR] [2026-08-11T10:03:09.712Z] Payment Consumer Error: KafkaJSNonRetriableError
+  Caused by: KafkaJSConnectionError: Connection error: 
+    at Socket.onError (C:\Users\alviya.sunny\Training\library-api\payment-service1\node_modules\kafkajs\src\network\connection.js:210:23)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[INFO] [2026-08-11T10:03:09.715Z] Server running on http://localhost:3001
+[INFO] [2026-08-11T10:03:09.715Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-08-11T10:11:28.869Z] Database Connected
+[INFO] [2026-08-11T10:11:28.894Z] Kafka Admin: Connected
+[INFO] [2026-08-11T10:11:29.090Z] Created missing topics: loan.overdue, payment.requested
+[INFO] [2026-08-11T10:11:30.603Z] Kafka Producer Connected
+[INFO] [2026-08-11T10:11:30.611Z] Kafka Consumer Connected
+[WARN] [2026-08-11T10:11:30.627Z] Consumer subscription failed. Retrying in 2 seconds... (3 retries left)
+[INFO] [2026-08-11T10:11:32.643Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-08-11T10:11:35.740Z] Server running on http://localhost:3001
+[INFO] [2026-08-11T10:11:35.741Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-08-11T10:21:45.768Z] [Kafka Message Received] Topic: loan.overdue | Partition: 0
+[INFO] [2026-08-11T10:21:45.768Z] Processing 'loan.overdue' for Loan ID: 8
+[INFO] [2026-08-11T10:21:45.936Z] ✅ [DB Transaction] Saved Due ID: fde81b44-bca8-41bd-8e2e-dd0e5dc951b0 for Loan ID: 8
+[INFO] [2026-08-11T10:21:45.977Z] Published 'due.created' event for Due ID: fde81b44-bca8-41bd-8e2e-dd0e5dc951b0
+[INFO] [2026-08-11T10:23:14.116Z] [Kafka Message Received] Topic: due.payment | Partition: 0
+[INFO] [2026-08-11T10:23:14.117Z] [Kafka] Received 'due.payment' for Due ID: fde81b44-bca8-41bd-8e2e-dd0e5dc951b0
+[DEBUG] [2026-08-11T10:23:14.117Z] DueService: Processing payment for Due ID {"dueId":"fde81b44-bca8-41bd-8e2e-dd0e5dc951b0","userId":9}
+[INFO] [2026-08-11T10:23:14.394Z] [DB Transaction] Due ID fde81b44-bca8-41bd-8e2e-dd0e5dc951b0 marked as PAID.
+[INFO] [2026-08-11T10:23:14.402Z] Published 'due.paid' event for Due ID: fde81b44-bca8-41bd-8e2e-dd0e5dc951b0 -> Loan ID: 8
+[INFO] [2026-08-11T10:26:03.884Z] Database Connected
+[INFO] [2026-08-11T10:26:03.898Z] Kafka Admin: Connected
+[INFO] [2026-08-11T10:26:03.909Z] Kafka Admin: All required topics exist.
+[INFO] [2026-08-11T10:26:03.917Z] Kafka Producer Connected
+[INFO] [2026-08-11T10:26:03.923Z] Kafka Consumer Connected
+[INFO] [2026-08-11T10:26:03.928Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-08-11T10:26:18.110Z] Database Connected
+[INFO] [2026-08-11T10:26:18.123Z] Kafka Admin: Connected
+[INFO] [2026-08-11T10:26:18.135Z] Kafka Admin: All required topics exist.
+[INFO] [2026-08-11T10:26:18.142Z] Kafka Producer Connected
+[INFO] [2026-08-11T10:26:18.148Z] Kafka Consumer Connected
+[INFO] [2026-08-11T10:26:18.158Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-08-11T10:26:20.407Z] Database Connected
+[INFO] [2026-08-11T10:26:20.422Z] Kafka Admin: Connected
+[INFO] [2026-08-11T10:26:20.433Z] Kafka Admin: All required topics exist.
+[INFO] [2026-08-11T10:26:20.441Z] Kafka Producer Connected
+[INFO] [2026-08-11T10:26:20.448Z] Kafka Consumer Connected
+[INFO] [2026-08-11T10:26:20.455Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-08-11T10:26:24.185Z] Database Connected
+[INFO] [2026-08-11T10:26:24.199Z] Kafka Admin: Connected
+[INFO] [2026-08-11T10:26:24.211Z] Kafka Admin: All required topics exist.
+[INFO] [2026-08-11T10:26:24.217Z] Kafka Producer Connected
+[INFO] [2026-08-11T10:26:24.222Z] Kafka Consumer Connected
+[INFO] [2026-08-11T10:26:24.227Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-08-11T10:26:28.141Z] Database Connected
+[INFO] [2026-08-11T10:26:28.154Z] Kafka Admin: Connected
+[INFO] [2026-08-11T10:26:28.167Z] Kafka Admin: All required topics exist.
+[INFO] [2026-08-11T10:26:28.173Z] Kafka Producer Connected
+[INFO] [2026-08-11T10:26:28.180Z] Kafka Consumer Connected
+[INFO] [2026-08-11T10:26:28.187Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-08-11T10:26:30.410Z] Database Connected
+[INFO] [2026-08-11T10:26:30.425Z] Kafka Admin: Connected
+[INFO] [2026-08-11T10:26:30.440Z] Kafka Admin: All required topics exist.
+[INFO] [2026-08-11T10:26:30.457Z] Kafka Producer Connected
+[INFO] [2026-08-11T10:26:30.467Z] Kafka Consumer Connected
+[INFO] [2026-08-11T10:26:30.477Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-08-11T10:26:33.588Z] Database Connected
+[INFO] [2026-08-11T10:26:33.607Z] Kafka Admin: Connected
+[INFO] [2026-08-11T10:26:33.622Z] Kafka Admin: All required topics exist.
+[INFO] [2026-08-11T10:26:33.629Z] Kafka Producer Connected
+[INFO] [2026-08-11T10:26:33.637Z] Kafka Consumer Connected
+[INFO] [2026-08-11T10:26:33.644Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-08-11T10:27:25.036Z] Database Connected
+[INFO] [2026-08-11T10:27:25.050Z] Kafka Admin: Connected
+[INFO] [2026-08-11T10:27:25.061Z] Kafka Admin: All required topics exist.
+[INFO] [2026-08-11T10:27:25.066Z] Kafka Producer Connected
+[INFO] [2026-08-11T10:27:25.072Z] Kafka Consumer Connected
+[INFO] [2026-08-11T10:27:25.078Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-08-11T10:27:34.423Z] Database Connected
+[INFO] [2026-08-11T10:27:34.441Z] Kafka Admin: Connected
+[INFO] [2026-08-11T10:27:34.459Z] Kafka Admin: All required topics exist.
+[INFO] [2026-08-11T10:27:34.468Z] Kafka Producer Connected
+[INFO] [2026-08-11T10:27:34.478Z] Kafka Consumer Connected
+[INFO] [2026-08-11T10:27:34.488Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-08-11T10:28:25.377Z] Server running on http://localhost:3001
+[INFO] [2026-08-11T10:28:25.378Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-08-11T10:29:08.924Z] [Kafka Message Received] Topic: loan.overdue | Partition: 0
+[INFO] [2026-08-11T10:29:08.924Z] Processing 'loan.overdue' for Loan ID: 9, User-Email: adithya.kiran@gadgeon.com
+[INFO] [2026-08-11T10:29:09.091Z] ✅ [DB Transaction] Saved Due ID: bf37f360-210c-468a-ac59-6960928e9372 for Loan ID: 9
+[INFO] [2026-08-11T10:29:09.107Z] Published 'due.created' event for Due ID: bf37f360-210c-468a-ac59-6960928e9372
+[INFO] [2026-08-11T10:30:23.873Z] [Kafka Message Received] Topic: due.payment | Partition: 0
+[INFO] [2026-08-11T10:30:23.873Z] [Kafka] Received 'due.payment' for Due ID: bf37f360-210c-468a-ac59-6960928e9372
+[DEBUG] [2026-08-11T10:30:23.874Z] DueService: Processing payment for Due ID {"dueId":"bf37f360-210c-468a-ac59-6960928e9372","userId":9}
+[INFO] [2026-08-11T10:30:24.039Z] [DB Transaction] Due ID bf37f360-210c-468a-ac59-6960928e9372 marked as PAID.
+[INFO] [2026-08-11T10:30:24.043Z] Published 'due.paid' event for Due ID: bf37f360-210c-468a-ac59-6960928e9372 -> Loan ID: 9
+[INFO] [2026-08-17T04:28:13.260Z] Database Connected
+[INFO] [2026-08-17T04:28:13.299Z] Kafka Admin: Connected
+[INFO] [2026-08-17T04:28:13.538Z] Created missing topics: loan.overdue, payment.requested
+[INFO] [2026-08-17T04:28:15.047Z] Kafka Producer Connected
+[INFO] [2026-08-17T04:28:15.056Z] Kafka Consumer Connected
+[WARN] [2026-08-17T04:28:15.072Z] Consumer subscription failed. Retrying in 2 seconds... (3 retries left)
+[INFO] [2026-08-17T04:28:17.082Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-08-17T04:28:20.159Z] Server running on http://localhost:3001
+[INFO] [2026-08-17T04:28:20.159Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-08-19T09:19:15.054Z] Database Connected
+[INFO] [2026-08-19T09:19:15.080Z] Kafka Admin: Connected
+[INFO] [2026-08-19T09:19:15.279Z] Created missing topics: loan.overdue, payment.requested
+[INFO] [2026-08-19T09:19:16.803Z] Kafka Producer Connected
+[INFO] [2026-08-19T09:19:16.811Z] Kafka Consumer Connected
+[WARN] [2026-08-19T09:19:16.823Z] Consumer subscription failed. Retrying in 2 seconds... (3 retries left)
+[INFO] [2026-08-19T09:19:18.834Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-08-19T09:19:21.917Z] Server running on http://localhost:3001
+[INFO] [2026-08-19T09:19:21.917Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-08-19T10:12:20.647Z] [Kafka Message Received] Topic: loan.overdue | Partition: 0
+[INFO] [2026-08-19T10:12:20.647Z] Processing 'loan.overdue' for Loan ID: 11, User-Email: string
+[INFO] [2026-08-19T10:12:20.822Z] [DB Transaction] Saved Due ID: ef5eb764-76d2-4ddf-b4cb-60f5a12a3d5f for Loan ID: 11
+[INFO] [2026-08-19T10:12:20.868Z] Published 'due.created' event for Due ID: ef5eb764-76d2-4ddf-b4cb-60f5a12a3d5f
+[INFO] [2026-08-19T10:12:38.682Z] [Kafka Message Received] Topic: due.payment | Partition: 0
+[INFO] [2026-08-19T10:12:38.682Z] [Kafka] Received 'due.payment' for Due ID: ef5eb764-76d2-4ddf-b4cb-60f5a12a3d5f
+[DEBUG] [2026-08-19T10:12:38.682Z] DueService: Processing payment for Due ID {"dueId":"ef5eb764-76d2-4ddf-b4cb-60f5a12a3d5f","userId":3}
+[INFO] [2026-08-19T10:12:38.845Z] [DB Transaction] Due ID ef5eb764-76d2-4ddf-b4cb-60f5a12a3d5f marked as PAID.
+[INFO] [2026-08-19T10:12:38.853Z] Published 'due.paid' event for Due ID: ef5eb764-76d2-4ddf-b4cb-60f5a12a3d5f -> Loan ID: 11
+[INFO] [2026-09-01T07:30:04.601Z] Database Connected
+[INFO] [2026-09-01T07:30:04.623Z] Kafka Admin: Connected
+[INFO] [2026-09-01T07:30:04.814Z] Created missing topics: loan.overdue, payment.requested
+[INFO] [2026-09-01T07:30:06.329Z] Kafka Producer Connected
+[INFO] [2026-09-01T07:30:06.336Z] Kafka Consumer Connected
+[WARN] [2026-09-01T07:30:06.346Z] Consumer subscription failed. Retrying in 2 seconds... (3 retries left)
+[INFO] [2026-09-01T07:30:08.361Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-01T07:30:11.427Z] Server running on http://localhost:3001
+[INFO] [2026-09-01T07:30:11.428Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-02T03:46:34.273Z] Database Connected
+[INFO] [2026-09-02T03:46:34.303Z] Kafka Admin: Connected
+[INFO] [2026-09-02T03:46:34.478Z] Created missing topics: loan.overdue, payment.requested
+[INFO] [2026-09-02T03:46:35.989Z] Kafka Producer Connected
+[INFO] [2026-09-02T03:46:35.994Z] Kafka Consumer Connected
+[WARN] [2026-09-02T03:46:36.009Z] Consumer subscription failed. Retrying in 2 seconds... (3 retries left)
+[INFO] [2026-09-02T03:46:38.017Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-02T03:46:41.077Z] Server running on http://localhost:3001
+[INFO] [2026-09-02T03:46:41.078Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-02T07:00:57.593Z] Database Connected
+[INFO] [2026-09-02T07:00:57.671Z] Kafka Admin: Connected
+[INFO] [2026-09-02T07:00:57.708Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-02T07:00:57.720Z] Kafka Producer Connected
+[INFO] [2026-09-02T07:00:57.728Z] Kafka Consumer Connected
+[INFO] [2026-09-02T07:00:57.735Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-02T07:01:18.980Z] Server running on http://localhost:3001
+[INFO] [2026-09-02T07:01:18.980Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-02T09:50:37.802Z] Database Connected
+[INFO] [2026-09-02T09:50:37.830Z] Kafka Admin: Connected
+[INFO] [2026-09-02T09:50:37.855Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-02T09:50:37.865Z] Kafka Producer Connected
+[INFO] [2026-09-02T09:50:37.876Z] Kafka Consumer Connected
+[INFO] [2026-09-02T09:50:37.887Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-02T09:50:40.943Z] Server running on http://localhost:3001
+[INFO] [2026-09-02T09:50:40.943Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-02T11:30:42.189Z] [Kafka Message Received] Topic: loan.overdue | Partition: 0
+[INFO] [2026-09-02T11:30:42.189Z] Processing 'loan.overdue' for Loan ID: 13, User-Email: user10@example.com
+[INFO] [2026-09-02T11:30:42.375Z] [DB Transaction] Saved Due ID: 8a3571cd-1a9f-4105-b46a-a028aa98d101 for Loan ID: 13
+[INFO] [2026-09-02T11:30:42.473Z] Published 'due.created' event for Due ID: 8a3571cd-1a9f-4105-b46a-a028aa98d101
+[INFO] [2026-09-03T06:43:33.300Z] Database Connected
+[INFO] [2026-09-03T06:43:33.333Z] Kafka Admin: Connected
+[INFO] [2026-09-03T06:43:33.525Z] Created missing topics: payment.requested
+[INFO] [2026-09-03T06:43:35.046Z] Kafka Producer Connected
+[INFO] [2026-09-03T06:43:35.050Z] Kafka Consumer Connected
+[INFO] [2026-09-03T06:43:35.055Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-03T06:43:38.117Z] Server running on http://localhost:3001
+[INFO] [2026-09-03T06:43:38.117Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-08T07:17:13.317Z] Database Connected
+[INFO] [2026-09-08T07:17:13.337Z] Kafka Admin: Connected
+[INFO] [2026-09-08T07:17:13.514Z] Created missing topics: payment.requested
+[INFO] [2026-09-08T07:17:15.033Z] Kafka Producer Connected
+[INFO] [2026-09-08T07:17:15.038Z] Kafka Consumer Connected
+[INFO] [2026-09-08T07:17:15.043Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-08T07:17:18.166Z] Server running on http://localhost:3001
+[INFO] [2026-09-08T07:17:18.167Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-08T07:19:43.299Z] [Kafka Message Received] Topic: due.payment | Partition: 0
+[INFO] [2026-09-08T07:19:43.299Z] [Kafka] Received 'due.payment' for Due ID: 8a3571cd-1a9f-4105-b46a-a028aa98d101
+[DEBUG] [2026-09-08T07:19:43.300Z] DueService: Processing payment for Due ID {"dueId":"8a3571cd-1a9f-4105-b46a-a028aa98d101","userId":10}
+[INFO] [2026-09-08T07:19:43.465Z] [DB Transaction] Due ID 8a3571cd-1a9f-4105-b46a-a028aa98d101 marked as PAID.
+[INFO] [2026-09-08T07:19:43.510Z] Published 'due.paid' event for Due ID: 8a3571cd-1a9f-4105-b46a-a028aa98d101 -> Loan ID: 13
+[INFO] [2026-09-08T09:48:11.200Z] Database Connected
+[INFO] [2026-09-08T09:48:11.216Z] Kafka Admin: Connected
+[INFO] [2026-09-08T09:48:11.230Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-08T09:48:11.237Z] Kafka Producer Connected
+[INFO] [2026-09-08T09:48:11.244Z] Kafka Consumer Connected
+[INFO] [2026-09-08T09:48:11.250Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-08T09:48:27.248Z] Server running on http://localhost:3001
+[INFO] [2026-09-08T09:48:27.248Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-08T10:21:50.572Z] Database Connected
+[INFO] [2026-09-08T10:21:50.592Z] Kafka Admin: Connected
+[INFO] [2026-09-08T10:21:50.617Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-08T10:21:50.624Z] Kafka Producer Connected
+[INFO] [2026-09-08T10:21:50.633Z] Kafka Consumer Connected
+[INFO] [2026-09-08T10:21:50.638Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-08T10:21:53.703Z] Server running on http://localhost:3001
+[INFO] [2026-09-08T10:21:53.703Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-08T10:21:53.822Z] [Kafka Message Received] Topic: loan.overdue | Partition: 0
+[INFO] [2026-09-08T10:21:53.822Z] Processing 'loan.overdue' for Loan ID: 14, User-Email: user10@example.com
+[INFO] [2026-09-08T10:21:53.872Z] [DB Transaction] Saved Due ID: 5d5b7d91-602c-4114-ba63-1181d95e59c8 for Loan ID: 14
+[INFO] [2026-09-08T10:21:53.906Z] Published 'due.created' event for Due ID: 5d5b7d91-602c-4114-ba63-1181d95e59c8
+[INFO] [2026-09-08T10:23:16.195Z] [Kafka Message Received] Topic: due.payment | Partition: 0
+[INFO] [2026-09-08T10:23:16.196Z] [Kafka] Received 'due.payment' for Due ID: 5d5b7d91-602c-4114-ba63-1181d95e59c8
+[DEBUG] [2026-09-08T10:23:16.196Z] DueService: Processing payment for Due ID {"dueId":"5d5b7d91-602c-4114-ba63-1181d95e59c8","userId":10}
+[INFO] [2026-09-08T10:23:16.358Z] [DB Transaction] Due ID 5d5b7d91-602c-4114-ba63-1181d95e59c8 marked as PAID.
+[INFO] [2026-09-08T10:23:16.364Z] Published 'due.paid' event for Due ID: 5d5b7d91-602c-4114-ba63-1181d95e59c8 -> Loan ID: 14
+[INFO] [2026-09-08T12:19:31.542Z] Database Connected
+[INFO] [2026-09-08T12:19:31.557Z] Kafka Admin: Connected
+[INFO] [2026-09-08T12:19:31.568Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-08T12:19:31.574Z] Kafka Producer Connected
+[INFO] [2026-09-08T12:19:31.580Z] Kafka Consumer Connected
+[INFO] [2026-09-08T12:19:31.585Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-08T12:19:34.620Z] Server running on http://localhost:3001
+[INFO] [2026-09-08T12:19:34.620Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-08T12:19:34.656Z] [Kafka Message Received] Topic: loan.overdue | Partition: 0
+[INFO] [2026-09-08T12:19:34.656Z] Processing 'loan.overdue' for Loan ID: 15, User-Email: user10@example.com
+[INFO] [2026-09-08T12:19:34.686Z] [DB Transaction] Saved Due ID: d36aeae0-1b54-46ed-ac50-af68245b9cbd for Loan ID: 15
+[INFO] [2026-09-08T12:19:34.708Z] Published 'due.created' event for Due ID: d36aeae0-1b54-46ed-ac50-af68245b9cbd
+[INFO] [2026-09-08T12:22:24.300Z] Database Connected
+[INFO] [2026-09-08T12:22:24.316Z] Kafka Admin: Connected
+[INFO] [2026-09-08T12:22:24.330Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-08T12:22:24.336Z] Kafka Producer Connected
+[INFO] [2026-09-08T12:22:24.341Z] Kafka Consumer Connected
+[INFO] [2026-09-08T12:22:24.346Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-08T12:22:27.376Z] Server running on http://localhost:3001
+[INFO] [2026-09-08T12:22:27.377Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-08T12:22:27.399Z] [Kafka Message Received] Topic: due.payment | Partition: 0
+[INFO] [2026-09-08T12:22:27.400Z] [Kafka] Received 'due.payment' for Due ID: d36aeae0-1b54-46ed-ac50-af68245b9cbd
+[DEBUG] [2026-09-08T12:22:27.400Z] DueService: Processing payment for Due ID {"dueId":"d36aeae0-1b54-46ed-ac50-af68245b9cbd","userId":10}
+[INFO] [2026-09-08T12:22:27.415Z] [DB Transaction] Due ID d36aeae0-1b54-46ed-ac50-af68245b9cbd marked as PAID.
+[INFO] [2026-09-08T12:22:27.428Z] Published 'due.paid' event for Due ID: d36aeae0-1b54-46ed-ac50-af68245b9cbd -> Loan ID: 15
+[INFO] [2026-09-09T08:38:54.568Z] Database Connected
+[INFO] [2026-09-09T08:38:54.595Z] Kafka Admin: Connected
+[INFO] [2026-09-09T08:38:54.803Z] Created missing topics: payment.requested
+[INFO] [2026-09-09T08:38:56.314Z] Kafka Producer Connected
+[INFO] [2026-09-09T08:38:56.323Z] Kafka Consumer Connected
+[INFO] [2026-09-09T08:38:56.330Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-09T08:38:59.404Z] Server running on http://localhost:3001
+[INFO] [2026-09-09T08:38:59.404Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-09T08:43:22.772Z] Database Connected
+[INFO] [2026-09-09T08:43:22.802Z] Kafka Admin: Connected
+[INFO] [2026-09-09T08:43:22.825Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-09T08:43:22.835Z] Kafka Producer Connected
+[INFO] [2026-09-09T08:43:22.844Z] Kafka Consumer Connected
+[INFO] [2026-09-09T08:43:22.855Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-09T08:43:44.712Z] Server running on http://localhost:3001
+[INFO] [2026-09-09T08:43:44.712Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-09T08:44:48.948Z] Database Connected
+[INFO] [2026-09-09T08:44:48.971Z] Kafka Admin: Connected
+[INFO] [2026-09-09T08:44:48.988Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-09T08:44:48.995Z] Kafka Producer Connected
+[INFO] [2026-09-09T08:44:49.002Z] Kafka Consumer Connected
+[INFO] [2026-09-09T08:44:49.008Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-09T08:45:14.845Z] Server running on http://localhost:3001
+[INFO] [2026-09-09T08:45:14.845Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-09T08:45:37.391Z] Database Connected
+[INFO] [2026-09-09T08:45:37.416Z] Kafka Admin: Connected
+[INFO] [2026-09-09T08:45:37.437Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-09T08:45:37.446Z] Kafka Producer Connected
+[INFO] [2026-09-09T08:45:37.455Z] Kafka Consumer Connected
+[INFO] [2026-09-09T08:45:37.462Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-09T08:45:59.916Z] Server running on http://localhost:3001
+[INFO] [2026-09-09T08:45:59.917Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-09T08:46:35.909Z] Database Connected
+[INFO] [2026-09-09T08:46:35.929Z] Kafka Admin: Connected
+[INFO] [2026-09-09T08:46:35.940Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-09T08:46:35.947Z] Kafka Producer Connected
+[INFO] [2026-09-09T08:46:35.952Z] Kafka Consumer Connected
+[INFO] [2026-09-09T08:46:35.958Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-09T08:46:59.987Z] Server running on http://localhost:3001
+[INFO] [2026-09-09T08:46:59.987Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-09T09:15:32.078Z] [Kafka Message Received] Topic: loan.overdue | Partition: 0
+[INFO] [2026-09-09T09:15:32.079Z] Processing 'loan.overdue' for Loan ID: 16, User-Email: user10@example.com
+[INFO] [2026-09-09T09:15:32.080Z] DueService: Creating due {"loan_id":16,"user_id":10,"overdue_days":7}
+[INFO] [2026-09-09T09:15:32.256Z] [DB Transaction] Saved Due ID: 90b60fa1-b7dd-4b85-80de-a261c9fca746 for Loan ID: 16
+[INFO] [2026-09-09T09:15:32.320Z] Published 'due.created' event for Due ID: 90b60fa1-b7dd-4b85-80de-a261c9fca746
+[INFO] [2026-09-09T09:15:32.321Z] DueService: Due-created event published {"due_id":"90b60fa1-b7dd-4b85-80de-a261c9fca746","loan_id":16}
+[INFO] [2026-09-09T09:15:46.476Z] [Kafka Message Received] Topic: due.payment | Partition: 0
+[INFO] [2026-09-09T09:15:46.476Z] [Kafka] Received 'due.payment' for Due ID: 90b60fa1-b7dd-4b85-80de-a261c9fca746
+[DEBUG] [2026-09-09T09:15:46.477Z] DueService: Processing payment for Due ID {"dueId":"90b60fa1-b7dd-4b85-80de-a261c9fca746","userId":10}
+[INFO] [2026-09-09T09:15:46.620Z] [DB Transaction] Due ID 90b60fa1-b7dd-4b85-80de-a261c9fca746 marked as PAID.
+[INFO] [2026-09-09T09:15:46.626Z] Published 'due.paid' event for Due ID: 90b60fa1-b7dd-4b85-80de-a261c9fca746 -> Loan ID: 16
+[INFO] [2026-09-09T09:15:46.626Z] DueService: Due-paid event published {"due_id":"90b60fa1-b7dd-4b85-80de-a261c9fca746","loan_id":16}
+[INFO] [2026-09-09T09:33:24.669Z] Database Connected
+[INFO] [2026-09-09T09:33:24.687Z] Kafka Admin: Connected
+[INFO] [2026-09-09T09:33:24.696Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-09T09:33:24.704Z] Kafka Producer Connected
+[INFO] [2026-09-09T09:33:24.710Z] Kafka Consumer Connected
+[INFO] [2026-09-09T09:33:24.715Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-09T09:33:27.753Z] Server running on http://localhost:3001
+[INFO] [2026-09-09T09:33:27.753Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-09T09:33:27.788Z] [Kafka Message Received] Topic: loan.overdue | Partition: 0
+[INFO] [2026-09-09T09:33:27.789Z] Processing 'loan.overdue' for Loan ID: 17, User-Email: user10@example.com
+[INFO] [2026-09-09T09:33:27.789Z] DueService: Creating due {"loan_id":17,"user_id":10,"overdue_days":7}
+[INFO] [2026-09-09T09:33:27.807Z] [DB Transaction] Saved Due ID: 5bcad22d-16e6-44c6-9208-0fa47e01d06f for Loan ID: 17
+[INFO] [2026-09-09T09:33:27.823Z] Published 'due.created' event for Due ID: 5bcad22d-16e6-44c6-9208-0fa47e01d06f
+[INFO] [2026-09-09T09:33:27.823Z] DueService: Due-created event published {"due_id":"5bcad22d-16e6-44c6-9208-0fa47e01d06f","loan_id":17}
+[INFO] [2026-09-09T09:38:45.277Z] Database Connected
+[INFO] [2026-09-09T09:38:45.291Z] Kafka Admin: Connected
+[INFO] [2026-09-09T09:38:45.302Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-09T09:38:45.307Z] Kafka Producer Connected
+[INFO] [2026-09-09T09:38:45.313Z] Kafka Consumer Connected
+[INFO] [2026-09-09T09:38:45.319Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-09T09:38:48.347Z] Server running on http://localhost:3001
+[INFO] [2026-09-09T09:38:48.347Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-09T09:38:48.361Z] [Kafka Message Received] Topic: due.payment | Partition: 0
+[INFO] [2026-09-09T09:38:48.361Z] [Kafka] Received 'due.payment' for Due ID: 5bcad22d-16e6-44c6-9208-0fa47e01d06f
+[DEBUG] [2026-09-09T09:38:48.362Z] DueService: Processing payment for Due ID {"dueId":"5bcad22d-16e6-44c6-9208-0fa47e01d06f","userId":10}
+[INFO] [2026-09-09T09:38:48.376Z] [DB Transaction] Due ID 5bcad22d-16e6-44c6-9208-0fa47e01d06f marked as PAID.
+[INFO] [2026-09-09T09:38:48.388Z] Published 'due.paid' event for Due ID: 5bcad22d-16e6-44c6-9208-0fa47e01d06f -> Loan ID: 17
+[INFO] [2026-09-09T09:38:48.389Z] DueService: Due-paid event published {"due_id":"5bcad22d-16e6-44c6-9208-0fa47e01d06f","loan_id":17}
+[INFO] [2026-09-09T10:26:03.772Z] Database Connected
+[INFO] [2026-09-09T10:26:03.800Z] Kafka Admin: Connected
+[INFO] [2026-09-09T10:26:03.998Z] Created missing topics: loan.overdue, payment.requested
+[INFO] [2026-09-09T10:26:05.521Z] Kafka Producer Connected
+[INFO] [2026-09-09T10:26:05.530Z] Kafka Consumer Connected
+[WARN] [2026-09-09T10:26:05.543Z] Consumer subscription failed. Retrying in 2 seconds... (3 retries left)
+[INFO] [2026-09-09T10:26:07.561Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-09T10:26:10.695Z] Server running on http://localhost:3001
+[INFO] [2026-09-09T10:26:10.696Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-10T03:37:54.146Z] Database Connected
+[INFO] [2026-09-10T03:37:54.167Z] Kafka Admin: Connected
+[INFO] [2026-09-10T03:37:54.351Z] Created missing topics: loan.overdue, payment.requested
+[INFO] [2026-09-10T03:37:55.870Z] Kafka Producer Connected
+[INFO] [2026-09-10T03:37:55.876Z] Kafka Consumer Connected
+[WARN] [2026-09-10T03:37:55.886Z] Consumer subscription failed. Retrying in 2 seconds... (3 retries left)
+[INFO] [2026-09-10T03:37:57.900Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-10T03:38:00.957Z] Server running on http://localhost:3001
+[INFO] [2026-09-10T03:38:00.957Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-10T04:42:23.190Z] DueController: GET /dues triggered
+[DEBUG] [2026-09-10T04:42:23.195Z] DueService: Fetching all dues
+[INFO] [2026-09-10T04:42:23.360Z] DueService: Dues retrieved {"count":10}
+[INFO] [2026-09-10T04:42:23.360Z] DueController: Dues retrieved {"count":10}
+[INFO] [2026-09-10T05:18:07.947Z] Database Connected
+[INFO] [2026-09-10T05:18:07.967Z] Kafka Admin: Connected
+[INFO] [2026-09-10T05:18:07.981Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-10T05:18:07.987Z] Kafka Producer Connected
+[INFO] [2026-09-10T05:18:07.992Z] Kafka Consumer Connected
+[INFO] [2026-09-10T05:18:07.997Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-10T05:18:14.739Z] Server running on http://localhost:3001
+[INFO] [2026-09-10T05:18:14.739Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-10T05:18:31.425Z] Database Connected
+[INFO] [2026-09-10T05:18:31.440Z] Kafka Admin: Connected
+[INFO] [2026-09-10T05:18:31.452Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-10T05:18:31.460Z] Kafka Producer Connected
+[INFO] [2026-09-10T05:18:31.466Z] Kafka Consumer Connected
+[INFO] [2026-09-10T05:18:31.472Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-10T05:18:54.785Z] Server running on http://localhost:3001
+[INFO] [2026-09-10T05:18:54.785Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-10T06:20:06.731Z] Database Connected
+[INFO] [2026-09-10T06:20:06.744Z] Kafka Admin: Connected
+[INFO] [2026-09-10T06:20:06.753Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-10T06:20:06.758Z] Kafka Producer Connected
+[INFO] [2026-09-10T06:20:06.763Z] Kafka Consumer Connected
+[INFO] [2026-09-10T06:20:06.767Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-10T06:20:16.333Z] Database Connected
+[INFO] [2026-09-10T06:20:16.344Z] Kafka Admin: Connected
+[INFO] [2026-09-10T06:20:16.354Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-10T06:20:16.360Z] Kafka Producer Connected
+[INFO] [2026-09-10T06:20:16.364Z] Kafka Consumer Connected
+[INFO] [2026-09-10T06:20:16.368Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-10T06:20:27.059Z] Database Connected
+[INFO] [2026-09-10T06:20:27.073Z] Kafka Admin: Connected
+[INFO] [2026-09-10T06:20:27.081Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-10T06:20:27.087Z] Kafka Producer Connected
+[INFO] [2026-09-10T06:20:27.091Z] Kafka Consumer Connected
+[INFO] [2026-09-10T06:20:27.096Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-10T06:20:32.529Z] Server running on http://localhost:3001
+[INFO] [2026-09-10T06:20:32.529Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-10T07:16:49.448Z] Database Connected
+[INFO] [2026-09-10T07:16:49.461Z] Kafka Admin: Connected
+[INFO] [2026-09-10T07:16:49.473Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-10T07:16:49.479Z] Kafka Producer Connected
+[INFO] [2026-09-10T07:16:49.485Z] Kafka Consumer Connected
+[INFO] [2026-09-10T07:16:49.490Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-10T07:16:52.526Z] Server running on http://localhost:3001
+[INFO] [2026-09-10T07:16:52.526Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-10T07:34:27.828Z] Database Connected
+[INFO] [2026-09-10T07:34:27.840Z] Kafka Admin: Connected
+[INFO] [2026-09-10T07:34:27.849Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-10T07:34:27.855Z] Kafka Producer Connected
+[INFO] [2026-09-10T07:34:27.859Z] Kafka Consumer Connected
+[INFO] [2026-09-10T07:34:27.863Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-10T07:34:53.096Z] Server running on http://localhost:3001
+[INFO] [2026-09-10T07:34:53.096Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-10T07:35:23.666Z] Database Connected
+[INFO] [2026-09-10T07:35:23.678Z] Kafka Admin: Connected
+[INFO] [2026-09-10T07:35:23.687Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-10T07:35:23.692Z] Kafka Producer Connected
+[INFO] [2026-09-10T07:35:23.697Z] Kafka Consumer Connected
+[INFO] [2026-09-10T07:35:23.703Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-10T07:35:48.156Z] Server running on http://localhost:3001
+[INFO] [2026-09-10T07:35:48.156Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-10T07:36:06.372Z] Database Connected
+[INFO] [2026-09-10T07:36:06.388Z] Kafka Admin: Connected
+[INFO] [2026-09-10T07:36:06.399Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-10T07:36:06.406Z] Kafka Producer Connected
+[INFO] [2026-09-10T07:36:06.413Z] Kafka Consumer Connected
+[INFO] [2026-09-10T07:36:06.423Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-10T07:36:12.999Z] Database Connected
+[INFO] [2026-09-10T07:36:13.012Z] Kafka Admin: Connected
+[INFO] [2026-09-10T07:36:13.020Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-10T07:36:13.025Z] Kafka Producer Connected
+[INFO] [2026-09-10T07:36:13.029Z] Kafka Consumer Connected
+[INFO] [2026-09-10T07:36:13.032Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-10T07:36:33.206Z] Server running on http://localhost:3001
+[INFO] [2026-09-10T07:36:33.206Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-10T07:37:17.413Z] Database Connected
+[INFO] [2026-09-10T07:37:17.426Z] Kafka Admin: Connected
+[INFO] [2026-09-10T07:37:17.435Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-10T07:37:17.440Z] Kafka Producer Connected
+[INFO] [2026-09-10T07:37:17.446Z] Kafka Consumer Connected
+[INFO] [2026-09-10T07:37:17.450Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-10T07:37:43.277Z] Server running on http://localhost:3001
+[INFO] [2026-09-10T07:37:43.278Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-10T07:37:45.187Z] Database Connected
+[INFO] [2026-09-10T07:37:45.200Z] Kafka Admin: Connected
+[INFO] [2026-09-10T07:37:45.212Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-10T07:37:45.223Z] Kafka Producer Connected
+[INFO] [2026-09-10T07:37:45.230Z] Kafka Consumer Connected
+[INFO] [2026-09-10T07:37:45.238Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-10T07:38:13.274Z] Server running on http://localhost:3001
+[INFO] [2026-09-10T07:38:13.275Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-10T08:47:20.452Z] Database Connected
+[INFO] [2026-09-10T08:47:20.471Z] Kafka Admin: Connected
+[INFO] [2026-09-10T08:47:20.495Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-10T08:47:20.504Z] Kafka Producer Connected
+[INFO] [2026-09-10T08:47:20.512Z] Kafka Consumer Connected
+[INFO] [2026-09-10T08:47:20.518Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-10T08:47:33.916Z] Server running on http://localhost:3001
+[INFO] [2026-09-10T08:47:33.917Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-10T08:58:24.920Z] [Kafka Message Received] Topic: loan.overdue | Partition: 0
+[INFO] [2026-09-10T08:58:24.920Z] Processing 'loan.overdue' for Loan ID: 18, User-Email: user10@example.com
+[INFO] [2026-09-10T08:58:24.921Z] DueService: Creating due {"loan_id":18,"user_id":10,"overdue_days":8}
+[INFO] [2026-09-10T08:58:25.090Z] [DB Transaction] Saved Due ID: 23835180-b82b-4061-8436-e4baae3b2d50 for Loan ID: 18
+[INFO] [2026-09-10T08:58:25.130Z] Published 'due.created' event for Due ID: 23835180-b82b-4061-8436-e4baae3b2d50
+[INFO] [2026-09-10T08:58:25.131Z] DueService: Due-created event published {"due_id":"23835180-b82b-4061-8436-e4baae3b2d50","loan_id":18}
+[INFO] [2026-09-10T09:10:10.082Z] Database Connected
+[INFO] [2026-09-10T09:10:10.115Z] Kafka Admin: Connected
+[INFO] [2026-09-10T09:10:10.141Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-10T09:10:10.149Z] Kafka Producer Connected
+[INFO] [2026-09-10T09:10:10.158Z] Kafka Consumer Connected
+[INFO] [2026-09-10T09:10:10.165Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-10T09:10:33.012Z] Server running on http://localhost:3001
+[INFO] [2026-09-10T09:10:33.013Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-10T09:13:25.227Z] [Kafka Message Received] Topic: due.payment | Partition: 0
+[INFO] [2026-09-10T09:13:25.228Z] [Kafka] Received 'due.payment' for Due ID: 23835180-b82b-4061-8436-e4baae3b2d50
+[DEBUG] [2026-09-10T09:13:25.229Z] DueService: Processing payment for Due ID {"dueId":"23835180-b82b-4061-8436-e4baae3b2d50","userId":10}
+[INFO] [2026-09-10T09:13:25.453Z] [DB Transaction] Due ID 23835180-b82b-4061-8436-e4baae3b2d50 marked as PAID.
+[INFO] [2026-09-10T09:13:25.503Z] Published 'due.paid' event for Due ID: 23835180-b82b-4061-8436-e4baae3b2d50 -> Loan ID: 18
+[INFO] [2026-09-10T09:13:25.504Z] DueService: Due-paid event published {"due_id":"23835180-b82b-4061-8436-e4baae3b2d50","loan_id":18}
+[INFO] [2026-09-10T09:34:30.474Z] Database Connected
+[INFO] [2026-09-10T09:34:30.494Z] Kafka Admin: Connected
+[INFO] [2026-09-10T09:34:30.508Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-10T09:34:30.516Z] Kafka Producer Connected
+[INFO] [2026-09-10T09:34:30.521Z] Kafka Consumer Connected
+[INFO] [2026-09-10T09:34:30.529Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-10T09:34:33.585Z] Server running on http://localhost:3001
+[INFO] [2026-09-10T09:34:33.585Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-10T09:34:33.616Z] [Kafka Message Received] Topic: loan.overdue | Partition: 0
+[INFO] [2026-09-10T09:34:33.616Z] Processing 'loan.overdue' for Loan ID: 19, User-Email: user10@example.com
+[INFO] [2026-09-10T09:34:33.616Z] DueService: Creating due {"loan_id":19,"user_id":10,"overdue_days":8}
+[INFO] [2026-09-10T09:34:33.641Z] [DB Transaction] Saved Due ID: 59394539-0564-4286-812c-cad983ca9879 for Loan ID: 19
+[INFO] [2026-09-10T09:34:33.663Z] Published 'due.created' event for Due ID: 59394539-0564-4286-812c-cad983ca9879
+[INFO] [2026-09-10T09:34:33.663Z] DueService: Due-created event published {"due_id":"59394539-0564-4286-812c-cad983ca9879","loan_id":19}
+[INFO] [2026-09-10T09:34:53.044Z] [Kafka Message Received] Topic: due.payment | Partition: 0
+[INFO] [2026-09-10T09:34:53.045Z] [Kafka] Received 'due.payment' for Due ID: 59394539-0564-4286-812c-cad983ca9879
+[DEBUG] [2026-09-10T09:34:53.046Z] DueService: Processing payment for Due ID {"dueId":"59394539-0564-4286-812c-cad983ca9879","userId":10}
+[INFO] [2026-09-10T09:34:53.270Z] [DB Transaction] Due ID 59394539-0564-4286-812c-cad983ca9879 marked as PAID.
+[INFO] [2026-09-10T09:34:53.277Z] Published 'due.paid' event for Due ID: 59394539-0564-4286-812c-cad983ca9879 -> Loan ID: 19
+[INFO] [2026-09-10T09:34:53.278Z] DueService: Due-paid event published {"due_id":"59394539-0564-4286-812c-cad983ca9879","loan_id":19}
+[INFO] [2026-09-10T09:54:54.285Z] [Kafka Message Received] Topic: loan.overdue | Partition: 0
+[INFO] [2026-09-10T09:54:54.285Z] Processing 'loan.overdue' for Loan ID: 20, User-Email: user10@example.com
+[INFO] [2026-09-10T09:54:54.286Z] DueService: Creating due {"loan_id":20,"user_id":10,"overdue_days":8}
+[INFO] [2026-09-10T09:54:54.451Z] [DB Transaction] Saved Due ID: ef24ba28-bed6-4845-9216-dbf9690335e8 for Loan ID: 20
+[INFO] [2026-09-10T09:54:54.458Z] Published 'due.created' event for Due ID: ef24ba28-bed6-4845-9216-dbf9690335e8
+[INFO] [2026-09-10T09:54:54.458Z] DueService: Due-created event published {"due_id":"ef24ba28-bed6-4845-9216-dbf9690335e8","loan_id":20}
+[INFO] [2026-09-10T10:33:52.384Z] Database Connected
+[INFO] [2026-09-10T10:33:52.398Z] Kafka Admin: Connected
+[INFO] [2026-09-10T10:33:52.409Z] Kafka Admin: All required topics exist.
+[INFO] [2026-09-10T10:33:52.415Z] Kafka Producer Connected
+[INFO] [2026-09-10T10:33:52.427Z] Kafka Consumer Connected
+[INFO] [2026-09-10T10:33:52.436Z] Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...
+[INFO] [2026-09-10T10:33:55.487Z] Server running on http://localhost:3001
+[INFO] [2026-09-10T10:33:55.487Z] Swagger UI: http://localhost:3001/api-docs
+[INFO] [2026-09-10T10:33:55.513Z] [Kafka Message Received] Topic: due.payment | Partition: 0
+[INFO] [2026-09-10T10:33:55.513Z] [Kafka] Received 'due.payment' for Due ID: ef24ba28-bed6-4845-9216-dbf9690335e8
+[DEBUG] [2026-09-10T10:33:55.513Z] DueService: Processing payment for Due ID {"dueId":"ef24ba28-bed6-4845-9216-dbf9690335e8","userId":10}
+[INFO] [2026-09-10T10:33:55.528Z] [DB Transaction] Due ID ef24ba28-bed6-4845-9216-dbf9690335e8 marked as PAID.
+[INFO] [2026-09-10T10:33:55.548Z] Published 'due.paid' event for Due ID: ef24ba28-bed6-4845-9216-dbf9690335e8 -> Loan ID: 20
+[INFO] [2026-09-10T10:33:55.548Z] DueService: Due-paid event published {"due_id":"ef24ba28-bed6-4845-9216-dbf9690335e8","loan_id":20}
+[INFO] [2026-09-10T10:33:55.552Z] [Kafka Message Received] Topic: due.payment | Partition: 0
+[INFO] [2026-09-10T10:33:55.552Z] [Kafka] Received 'due.payment' for Due ID: ef24ba28-bed6-4845-9216-dbf9690335e8
+[DEBUG] [2026-09-10T10:33:55.552Z] DueService: Processing payment for Due ID {"dueId":"ef24ba28-bed6-4845-9216-dbf9690335e8","userId":10}
+[WARN] [2026-09-10T10:33:55.557Z] DueService: Payment rejected because due is already paid {"dueId":"ef24ba28-bed6-4845-9216-dbf9690335e8"}
+[ERROR] [2026-09-10T10:33:55.558Z] Failed processing payment for Due ID: ef24ba28-bed6-4845-9216-dbf9690335e8 Error: DUE_ALREADY_PAID
+    at <anonymous> (C:\Users\alviya.sunny\Training\library-api\payment-service1\src\services\DueService.ts:125:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async EntityManager.transaction (C:\Users\alviya.sunny\Training\library-api\payment-service1\src\entity-manager\EntityManager.ts:159:28)
+    at async DueService.markAsPaid (C:\Users\alviya.sunny\Training\library-api\payment-service1\src\services\DueService.ts:106:12)
+    at async Runner.eachMessage (C:\Users\alviya.sunny\Training\library-api\payment-service1\src\kafka\paymentConsumer.ts:37:13)
+    at async Runner.processEachMessage (C:\Users\alviya.sunny\Training\library-api\payment-service1\node_modules\kafkajs\src\consumer\runner.js:231:9)
+    at async onBatch (C:\Users\alviya.sunny\Training\library-api\payment-service1\node_modules\kafkajs\src\consumer\runner.js:447:9)
+    at async Runner.handleBatch (C:\Users\alviya.sunny\Training\library-api\payment-service1\node_modules\kafkajs\src\consumer\runner.js:461:5)
+    at async C:\Users\alviya.sunny\Training\library-api\payment-service1\node_modules\kafkajs\src\consumer\worker.js:29:9

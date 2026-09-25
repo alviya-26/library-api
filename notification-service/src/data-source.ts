@@ -12,7 +12,7 @@ export const AppDataSource = new DataSource({
   username: process.env.DB_USER,
   password: process.env.DB_PASS,
   database: process.env.DB_NAME,
-  synchronize: true, // Use migrations in production!
+  synchronize: false, // Use migrations in production!
   logging: false,
   entities: [Notification],
 });

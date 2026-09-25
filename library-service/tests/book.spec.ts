@@ -4,6 +4,8 @@ import { app } from '../src/app.ts';
 import { AppDataSource } from '../src/data-source.ts';
 import { afterEach, beforeEach, describe, expect, it, jest, xit, } from '@jest/globals';
 import jwt from 'jsonwebtoken';
+import { globalErrorHandler } from '../src/middlewares/errorHandler.ts';
+import { Logger } from '../src/utils/Logger.ts';
 
 // 1. Mock TypeORM Data Source entirely
 jest.mock('../src/data-source.ts', () => ({
@@ -72,6 +74,24 @@ describe('Book API Endpoints', () => {
 
     expect(res.statusCode).toEqual(401);
     expect(res.body).toHaveProperty('error');
+  });
+
+  it('should log API errors through the shared logger middleware', () => {
+    const loggerSpy = jest.spyOn(Logger, 'error').mockImplementation(() => undefined);
+    const req = {
+      method: 'GET',
+      originalUrl: '/books/boom'
+    } as any;
+    const res = {
+      status: jest.fn().mockReturnThis(),
+      json: jest.fn()
+    } as any;
+
+    globalErrorHandler(new Error('Test request failure'), req, res, jest.fn());
+
+    expect(loggerSpy).toHaveBeenCalled();
+    expect(res.status).toHaveBeenCalledWith(500);
+    loggerSpy.mockRestore();
   });
 });
 

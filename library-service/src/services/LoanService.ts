@@ -1,12 +1,8 @@
-import { addDays } from 'date-fns';
 import { AppDataSource } from "../data-source.ts";
 import { Loan } from "../entities/Loan.ts";
-import { User } from "../entities/User.ts";
-import { Book } from "../entities/Book.ts";
 import { Logger } from '../utils/Logger.ts';
 import { ensureDatabaseConnection } from "../utils/dbConnection.ts";
 import { publishDuePaymentEvent, publishLoanOverdueEvent } from '../kafka/loanProducer.ts';
-import { processDuePaymentInPaymentService } from '../utils/paymentClient.ts';
 import type { DeepPartial } from 'typeorm';
 
 // Define return type interface if you want to return additional metadata
@@ -26,10 +22,12 @@ export class LoanService {
   public async checkIssuedBook(book_id: number): Promise<Loan | null> {
     Logger.debug(`LoanService: Checking if book issued`, {book_id});
     const loanRepository = await this.resolveLoanRepository();
-    return await loanRepository.findOne({
+    const loan = await loanRepository.findOne({
       where: { book: { book_id }, status: "Issued" },
       relations: { book: true, user: true },
     });
+    Logger.debug(`LoanService: Issued book lookup completed`, { book_id, found: Boolean(loan) });
+    return loan;
   }
 
   // POST: User and Book
@@ -62,7 +60,9 @@ export class LoanService {
   
     const newLoan = loanRepository.create(loanPayload);
     
-    return await loanRepository.save(newLoan);
+    const savedLoan = await loanRepository.save(newLoan);
+    Logger.info(`LoanService: Book issued`, { loan_id: savedLoan.loan_id, user_id, book_id });
+    return savedLoan;
   }
 
   // GET: ID
@@ -70,10 +70,12 @@ export class LoanService {
     Logger.debug(`LoanService: Fetching issued loan`, { loan_id });
     const loanRepository = await this.resolveLoanRepository();
 
-    return await loanRepository.findOne({
+    const loan = await loanRepository.findOne({
       where: { loan_id,  },
       relations: { book: true, user: true },
     });
+    Logger.debug(`LoanService: Loan lookup completed`, { loan_id, found: Boolean(loan) });
+    return loan;
   }
 
   // POST: ID (Return)
@@ -84,6 +86,7 @@ export class LoanService {
     const loan = await this.getIssuedBook(loan_id);
 
     if (!loan) {
+      Logger.warn(`LoanService: Return rejected because loan was not found or already returned`, { loan_id });
       throw new Error('Issued loan not found or already returned');
     }
 
@@ -110,6 +113,7 @@ export class LoanService {
         due_date: updatedLoan.due_date,
         return_date: current_date,
       });
+      Logger.info(`LoanService: Overdue return recorded and payment event published`, { loan_id, overdueDays });
     
       return { loan: updatedLoan, isOverdue: true };
     }
@@ -118,6 +122,7 @@ export class LoanService {
     loan.status = 'Returned';
     const updatedLoan = await loanRepository.save(loan);
 
+    Logger.info(`LoanService: On-time return recorded`, { loan_id });
     return { loan: updatedLoan, isOverdue: false };
   }
 
@@ -125,7 +130,7 @@ export class LoanService {
   public async payLoanDue(loanId: number): Promise<{ message: string; loan: Loan }> {
     Logger.debug(`LoanService: Initiating due payment for Loan ID`, { loanId });
 
-    // 1. Find loan record
+    // Find loan record
     const loanRepository = await this.resolveLoanRepository();
     const loan = await loanRepository.findOne({
       where: { loan_id: loanId },
@@ -133,14 +138,17 @@ export class LoanService {
     });
 
     if (!loan) {
+      Logger.warn(`LoanService: Due payment rejected because loan was not found`, { loanId });
       throw new Error("LOAN_NOT_FOUND");
     }
 
     if (loan.status !== "Awaiting_Payment") {
+      Logger.warn(`LoanService: Due payment rejected because loan is not awaiting payment`, { loanId, status: loan.status });
       throw new Error("LOAN_NOT_AWAITING_PAYMENT");
     }
 
     if (!loan.due_id) {
+      Logger.warn(`LoanService: Due payment rejected because due ID is missing`, { loanId });
       throw new Error("DUE_ID_NOT_ATTACHED");
     }
 
@@ -148,6 +156,7 @@ export class LoanService {
       due_id: loan.due_id,
       user_id: loan.user.user_id
     });
+    Logger.info(`LoanService: Due payment event published`, { loanId, due_id: loan.due_id });
 
     // // 2. Call Payment Service via HTTP Proxy
     // await processDuePaymentInPaymentService(loan.due_id, userToken);
@@ -167,10 +176,12 @@ export class LoanService {
     Logger.debug(`LoanService: Fetching loans for user`, { user_id });
     const loanRepository = await this.resolveLoanRepository();
 
-    return await loanRepository.find({
+    const loans = await loanRepository.find({
       where: { user: { user_id } },
       relations: { book: true },
       order: { issue_date: 'DESC' },
     });
+    Logger.info(`LoanService: Retrieved user loans`, { user_id, count: loans.length });
+    return loans;
   }
 }

@@ -18,6 +18,7 @@ export class AuthService {
 
         const existingUser = await this.userRepository.findOneBy({ user_email: input.email });
         if (existingUser) {
+            Logger.warn("AuthService: Registration rejected because user already exists", { email: input.email });
             throw new Error("User already exists");
         }
 
@@ -31,6 +32,7 @@ export class AuthService {
         });
 
         await this.userRepository.save(newUser);
+        Logger.info("AuthService: User account persisted", { email: input.email, user_id: newUser.user_id });
     }
 
     // POST: Register Non-User
@@ -39,6 +41,7 @@ export class AuthService {
 
         const existingUser = await this.userRepository.findOneBy({ user_email: input.email });
         if (existingUser) {
+            Logger.warn("AuthService: Non-user registration rejected because account already exists", { email: input.email });
             throw new Error("Account already exists");
         }
 
@@ -52,6 +55,7 @@ export class AuthService {
         });
 
         await this.userRepository.save(newUser);
+        Logger.info("AuthService: Non-user account persisted", { email: input.email, user_id: newUser.user_id, role_id: input.id });
     }
 
     // POST: Login User
@@ -64,15 +68,18 @@ export class AuthService {
         });
 
         if (!user) {
+            Logger.warn("AuthService: Login rejected because user was not found", { email: input.email });
             throw new Error("User not found");
         }
 
         const validPassword = await bcrypt.compare(input.password, user.password);
         if (!validPassword) {
+            Logger.warn("AuthService: Login rejected because credentials are invalid", { email: input.email });
             throw new Error("Invalid credentials");
         }
 
         if (!user.role) {
+            Logger.warn("AuthService: Login rejected because user has no role", { user_id: user.user_id });
             throw new Error("User has no role assigned");
         }
 
@@ -86,6 +93,7 @@ export class AuthService {
             { expiresIn: "1h" }
         );
 
+        Logger.info("AuthService: Login token created", { user_id: user.user_id, role: user.role.role_name });
         return { token }; // Returns the JWT token generated
     }
 }

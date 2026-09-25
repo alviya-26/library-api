@@ -16,8 +16,10 @@ export class UserService {
     });
 
     if (!user) {
+      Logger.warn(`UserService: User lookup returned no result`, { userId });
       throw new Error("User not found");
     }
+    Logger.info(`UserService: User found by ID`, { user_id: user.user_id });
     return user;
   }
 
@@ -29,17 +31,21 @@ export class UserService {
     const result = await this.userRepository.delete(userId);
     
     if (result.affected === 0) {
+      Logger.warn(`UserService: Delete rejected because user was not found`, { userId });
       throw new Error("User not found");
     }
+    Logger.info(`UserService: User deleted`, { userId });
   }
 
   // GET: Get All Users
   public async getAllUsers(): Promise<User[]> {
     Logger.debug("UserService: Fetching all users");
-    return await this.userRepository.find({
+    const users = await this.userRepository.find({
       select: { user_id: true, user_email: true, role: true}, // Strictly prevent password hashes from leaking
       relations: { role: true }
     });
+    Logger.info(`UserService: Retrieved users`, { count: users.length });
+    return users;
   }
 
   // GET: Find a user by email
@@ -52,8 +58,10 @@ export class UserService {
     });
 
     if (!user) {
+      Logger.warn(`UserService: Email lookup returned no result`, { email });
       throw new Error("User not found");
     }
+    Logger.info(`UserService: User found by email`, { user_id: user.user_id, email });
     return user;
   }
 

@@ -7,7 +7,7 @@ const dueService = new DueService();
 
 export async function startPaymentConsumer(retries = 3): Promise<void> {
   try {
-    await consumer.subscribe({ topic: "loan.overdue", fromBeginning: false });
+    await consumer.subscribe({ topic: "loan.overdue", fromBeginning: true });
     await consumer.subscribe({ topic: "due.payment", fromBeginning: true });
     Logger.info("Payment Consumer: Listening for 'loan.overdue' and 'due.payment' topics...");
 
@@ -22,7 +22,7 @@ export async function startPaymentConsumer(retries = 3): Promise<void> {
 
         // Route incoming events based on topic name
         if (topic === "loan.overdue") {
-          Logger.info(`Processing 'loan.overdue' for Loan ID: ${payload.loan_id}`);
+          Logger.info(`Processing 'loan.overdue' for Loan ID: ${payload.loan_id}, User-Email: ${payload.user_email}`);
           try {
             // Triggers createDue directly from Kafka event
             await dueService.createDue(payload);

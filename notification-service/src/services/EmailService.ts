@@ -23,12 +23,13 @@ export class EmailService {
   }
 
   public async sendEmail(to: string, subject: string, body: string): Promise<boolean | void> {
+    Logger.info(`[E-MAIL] Send requested`, { to, subject });
 
     try {
       // If SMTP credentials aren't set in dev, log to console
       if (!process.env.SMTP_USER ) { // i need it to check if the mail id is mock or original!!!!!!! :(
         Logger.warn(`[MOCK EMAIL] SMTP_USER is missing in .env. Outputting to console:`);
-        Logger.info(`[MOCK EMAIL SENT] To: ${to} | Subject: "${subject}" | Body: ${body}`);
+        Logger.info(`[MOCK EMAIL SENT]`, { to, subject });
         return;
       }
 
@@ -47,7 +48,7 @@ export class EmailService {
       Logger.info(`[E-MAIL SEND] Real email delivered to ${to}`);
       return true;
     } catch (error) {
-      Logger.error("[E-MAIL ERROR] E-mail could't be send due to some reasons.", error);
+      Logger.error("[E-MAIL ERROR] Email delivery failed", { to, subject, error });
       return false; // 👈 Return false on failure
     }
   }

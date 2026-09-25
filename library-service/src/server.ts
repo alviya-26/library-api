@@ -1,9 +1,23 @@
+import client from "prom-client";
+import type { Request, Response } from 'express';
 import { app } from './app.ts';
 import { AppDataSource } from './data-source.ts';
-import type { Request, Response } from 'express';
 import  { Logger } from './utils/Logger.ts'
 import { connectKafka } from './config/kafka.ts';
 import { startLoanConsumer } from './kafka/loanConsumer.ts';
+
+client.collectDefaultMetrics({ register: client.register });
+
+app.get("/metrics", async (req: Request, res: Response) => {
+  try {
+    res.set("Content-Type", client.register.contentType);
+    res.end(await client.register.metrics());
+  } catch (err) {
+    Logger.error("Metrics endpoint failed", err);
+    res.status(500).end(err);
+  }
+});
+
 
 // Display on the entry page
 app.get('/', (req: Request, res: Response) => {
@@ -14,7 +28,7 @@ const PORT = process.env.PORT;
 
 async function bootstrap() {
   try {
-    // 1. Initialize PostgreSQL connection via TypeORM
+    // Initialize PostgreSQL connection via TypeORM
     await AppDataSource.initialize()
       .then(async () => {
         Logger.info("Database connected.");
@@ -23,20 +37,30 @@ async function bootstrap() {
         await AppDataSource.runMigrations();
         Logger.info("Migrations executed successfully.");
 
-        // 2. Connect Kafka Producer & Consumer
+        // Connect Kafka Producer & Consumer
         await connectKafka();
 
-        // 3. Start listening to incoming Kafka topics
+        // Start listening to incoming Kafka topics
         await startLoanConsumer();
 
-        // 4. Start HTTP Express Listener
-        app.listen(PORT, () => {
-          console.log(`Library Service running on http://localhost:${PORT}`);
-          console.log(`Swagger Docs: http://localhost:${PORT}/docs`);
+        // Start HTTP Express Listener
+        const server = app.listen(PORT, () => {
+          Logger.info(`Library Service running on http://localhost:${PORT}`);
+          Logger.info(`Swagger Docs: http://localhost:${PORT}/docs`);
+          // console.log('maxConnections:', server.maxConnections);
         });
+
+        // // Show the current connection count
+        // setInterval(() => {
+        //   server.getConnections((err, count) => {
+        //     if (!err) {
+        //         console.log('Active connections:', count);
+        //     }
+        //   });
+        // }, 1000);
       })
   } catch (error) {
-    console.error("Failed to start Library Service:", error);
+    Logger.error("Failed to start Library Service", error);
     process.exit(1);
   }
 }

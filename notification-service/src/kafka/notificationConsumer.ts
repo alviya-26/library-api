@@ -17,7 +17,13 @@ export async function startNotificationConsumer(): Promise<void> {
       eachMessage: async ({ topic, partition, message }) => {
         if (!message.value) return;
 
-        const payload = JSON.parse(message.value.toString());
+        let payload: any;
+        try {
+          payload = JSON.parse(message.value.toString());
+        } catch (error) {
+          Logger.error(`Invalid JSON received on topic '${topic}'`, { error, partition });
+          return;
+        }
         Logger.info(`[Notification Service - Kafka] Received event on topic: '${topic}'`);
 
         if (topic === "due.created") {

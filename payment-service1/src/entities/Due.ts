@@ -15,7 +15,7 @@ export class Due {
   @Column({ type: "integer" })
   user_id!: number;
 
-  @Column({ type: "string", nullable: true })
+  @Column({ type: "varchar", length: 70, nullable: true })
   user_email!: string;
 
   @Column({ type: "integer" })

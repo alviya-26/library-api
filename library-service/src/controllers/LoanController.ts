@@ -13,6 +13,7 @@ export class LoanController {
       const { user_id, book_id, issue_date, return_date } = req.body;
 
       if(!user_id || !book_id || !issue_date || !return_date ) {
+        Logger.warn(`LoanController: Issue rejected because required fields are missing`, { user_id, book_id });
         res.status(400).json({ success: false, error: 'user_id, book_id, issue_date, and due_date are required' });
         return;
       }
@@ -21,6 +22,7 @@ export class LoanController {
       // Check issued book by book_id
       const checkLoan = await this.loanService.checkIssuedBook(book_id);
       if (checkLoan) {
+        Logger.warn(`LoanController: Issue rejected because book is already issued`, { book_id });
         res.status(400).json({ success: false, error: 'current book is already issued'});
         return;
       }
@@ -58,10 +60,12 @@ export class LoanController {
 
       const loan = await this.loanService.getIssuedBook(loanId);
       if (!loan) {
+        Logger.warn(`LoanController: Issued loan not found`, { loan_id: loanId });
         res.status(404).json({ success: false, error: 'Issued loan not found' });
         return;
       }
 
+      Logger.info(`LoanController: Successfully fetched issued book`, { loan_id: loan.loan_id });
       res.json({
         success: true,
         data: {
@@ -84,18 +88,21 @@ export class LoanController {
   };
 
   // POST: Return an issued book
+  //atomic!!!
   public returnIssuedBook = async (req: Request, res: Response, next: NextFunction) => {
     Logger.info(`LoanController: POST /loans/return/:id triggered`);
     try {
       const loanId = Number(req.params.id);
 
       if (isNaN(loanId)) {
+        Logger.warn(`LoanController: Return rejected because loan ID is invalid`, { loan_id: req.params.id });
         return res.status(400).json({ success: false, message: "Invalid loan ID provided." });
       }
 
       const { loan, isOverdue } = await this.loanService.returnIssuedBook(loanId);
 
       if (isOverdue) {
+        Logger.info(`LoanController: Book returned overdue; payment is pending`, { loan_id: loan.loan_id });
         return res.status(200).json({
           success: false,
           message: "Book returned late. Fine calculation queued in Payment Service. Status: AWAITING_PAYMENT.",
@@ -142,10 +149,12 @@ export class LoanController {
     const loanId = Number(req.params.id);
 
     if (isNaN(loanId)) {
+      Logger.warn(`LoanController: Due payment rejected because loan ID is invalid`, { loan_id: req.params.id });
       return res.status(400).json({ success: false, message: "Invalid loan ID." });
     }
 
     const result = await this.loanService.payLoanDue(loanId);
+    Logger.info(`LoanController: Loan due payment request submitted`, { loan_id: loanId });
 
     return res.status(200).json({
       success: true,
@@ -153,6 +162,7 @@ export class LoanController {
       data: result.loan,
     });
   } catch (error: any) {
+    Logger.error(`LoanController: Error paying loan due`, { loan_id: req.params.id, error });
     if (error.message === "LOAN_NOT_FOUND") {
       return res.status(404).json({ success: false, message: "Loan not found." });
     }
@@ -177,6 +187,7 @@ export class LoanController {
     try {
       const user = (req as any).user;
       if (!user || (!user.id && !user.user_id)) {
+        Logger.warn(`LoanController: User loans request is unauthorized`);
         res.status(401).json({ success: false, error: 'Unauthorized' });
         return;
       }

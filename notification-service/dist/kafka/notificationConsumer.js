@@ -4,17 +4,24 @@ import { Logger } from "../utils/Logger.js";
 const notificationService = new NotificationService();
 export async function startNotificationConsumer() {
     try {
-        // 1. Subscribe to both topics
+        // Subscribe to both topics
         await consumer.subscribe({ topic: "due.created", fromBeginning: true });
         await consumer.subscribe({ topic: "due.paid", fromBeginning: true });
         Logger.info("Notification Consumer: Subscribed to 'due.created' and 'due.paid'");
-        // 2. Message Loop
+        // Message Loop
         await consumer.run({
             eachMessage: async ({ topic, partition, message }) => {
                 if (!message.value)
                     return;
-                const payload = JSON.parse(message.value.toString());
-                Logger.info(`📥 [Notification Service] Received event on topic: '${topic}'`);
+                let payload;
+                try {
+                    payload = JSON.parse(message.value.toString());
+                }
+                catch (error) {
+                    Logger.error(`Invalid JSON received on topic '${topic}'`, { error, partition });
+                    return;
+                }
+                Logger.info(`[Notification Service - Kafka] Received event on topic: '${topic}'`);
                 if (topic === "due.created") {
                     await notificationService.handleDueCreated(payload);
                 }
@@ -25,6 +32,6 @@ export async function startNotificationConsumer() {
         });
     }
     catch (error) {
-        Logger.error("❌ Notification Consumer Error:", error);
+        Logger.error("Notification Consumer Error:", error);
     }
 }

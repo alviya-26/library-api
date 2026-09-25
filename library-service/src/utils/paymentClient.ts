@@ -1,4 +1,4 @@
-import {Logger} from "./Logger.ts";
+import { Logger } from "./Logger.ts";
 
 const PAYMENT_SERVICE_URL = process.env.PAYMENT_SERVICE_URL || "http://localhost:3001";
 

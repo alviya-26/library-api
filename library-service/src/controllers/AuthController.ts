@@ -18,8 +18,8 @@ export class AuthController {
       .normalizeEmail(),
     body("password")
       .isLength({ min: 5 }).withMessage("Password must be at least 5 characters"),
-    body("id")
-      .notEmpty().withMessage("Id is required")
+    // body("id")
+    //   .notEmpty().withMessage("Id is required")
   ];
 
   // POST: Register new user
@@ -29,6 +29,7 @@ export class AuthController {
 
       const errors = validationResult(req);
       if (!errors.isEmpty()) {
+        Logger.warn("AuthController: Registration validation failed", { errors: errors.array() });
         res.status(400).json({ 
           success: false, 
           errors: errors.array().map(err => ({
@@ -41,6 +42,7 @@ export class AuthController {
       const { email, password } = req.body;
 
       await this.authService.registerUser({ email, password });
+      Logger.info(`User successfully registered, email: ${email}`);
       res.status(201).json({ message: "User registered successfully" });
       
     } catch (error: any) {
@@ -56,11 +58,12 @@ export class AuthController {
 
   // POST: Create new Non-Users
   public async  createNonUsers(req: Request, res: Response, next: NextFunction): Promise<void> {
-    Logger.info("UserController: POST triggered");
+    Logger.info("AuthController: POST /registerOther triggered");
     try {
 
       const errors = validationResult(req);
       if (!errors.isEmpty()) {
+        Logger.warn("AuthController: Non-user registration validation failed", { errors: errors.array() });
         res.status(400).json({ 
           success: false, 
           errors: errors.array().map(err => ({
@@ -75,12 +78,14 @@ export class AuthController {
       // Checks if the role_id is valid/exists
       const roleId = await this.roleService.findRole(id);
       if(!roleId) {
+        Logger.warn("AuthController: Non-user registration rejected because role was not found", { role_id: id });
         res.status(400).json({ error: "Given Role Id is not valid" });
-        return;
+        throw new Error("Given Role Id is not valid");
       }
 
       await this.authService.registerNonUser({ email, password, id });
       res.status(201).json({ message: "Account registered successfully" });
+      Logger.info(`User successfully registered, email: ${email}`);
 
     } catch (error: any) {
       Logger.error("AuthController: Registration failure", { error: error.message });
@@ -94,11 +99,13 @@ export class AuthController {
     try {
       const { email, password } = req.body;
       if (!email || !password) {
+        Logger.warn("AuthController: Login rejected because credentials are missing", { email });
         res.status(400).json({ error: "Email and password required" });
         return;
       }
 
       const result = await this.authService.loginUser({ email, password }); // Returns JWT token
+      Logger.info("AuthController: Login succeeded", { email });
       res.status(200).json(result);
     } catch (error: any) {
       Logger.error("AuthController: Login identity failure", { error: error.message });

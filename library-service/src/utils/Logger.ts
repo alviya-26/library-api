@@ -17,17 +17,40 @@ export class Logger {
     return `[${level}] [${timestamp}] ${message}`;
   }
 
+  private static safeStringify(value: any): string {
+    if (value instanceof Error) {
+      return value.stack || value.message;
+    }
+
+    if (typeof value === "string") {
+      return value;
+    }
+
+    if (typeof value === "number" || typeof value === "boolean" || value == null) {
+      return String(value);
+    }
+
+    try {
+      return JSON.stringify(value, null, 2);
+    } catch {
+      try {
+        return Object.prototype.toString.call(value);
+      } catch {
+        return String(value);
+      }
+    }
+  }
+
   private static log(level: "INFO" | "WARN" | "ERROR" | "DEBUG", message: string, ...optionalParams: any[]): void {
     const formattedHeader = this.formatMessage(level, message);
-    
-    // Stringify objects/errors passed in optionalParams
+
     const formattedParams = optionalParams.length
-      ? " " + optionalParams.map((p) => (p instanceof Error ? p.stack || p.message : typeof p === "object" ? JSON.stringify(p) : p)).join(" ")
+      ? " " + optionalParams.map((p) => this.safeStringify(p)).join(" ")
       : "";
 
     const fullLogLine = formattedHeader + formattedParams;
 
-    // 1. Output to Console
+    // Output to Console
     if (level === "ERROR") {
       console.error(fullLogLine);
     } else if (level === "WARN") {
@@ -36,7 +59,7 @@ export class Logger {
       console.log(fullLogLine);
     }
 
-    // 2. Append to logs/app.log file
+    // Append to logs/app.log file
     fileStream.write(fullLogLine + "\n");
   }
 

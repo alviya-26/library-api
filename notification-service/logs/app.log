@@ -13,3 +13,239 @@
     at emitErrorNT (node:internal/streams/destroy:170:8)
     at emitErrorCloseNT (node:internal/streams/destroy:129:3)
     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[INFO] [2026-08-11T10:11:19.804Z] Notification Database Connected
+[INFO] [2026-08-11T10:11:20.053Z] Created topics: due.created, due.paid
+[INFO] [2026-08-11T10:11:20.064Z] Kafka Consumer Connected.
+[INFO] [2026-08-11T10:11:20.070Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-08-11T10:11:23.497Z] Notification Service running on http://localhost:3002
+[INFO] [2026-08-11T10:21:45.980Z] [Notification Service - Kafka] Received event on topic: 'due.created'
+[INFO] [2026-08-11T10:21:45.980Z] [MOCK EMAIL DETECTED] Skipping SMTP for dummy address: user9@example.com
+[INFO] [2026-08-11T10:21:46.114Z] 💾 Notification record saved to DB [ID: 665bf583-c854-4f40-828e-8ecdef239222 | Status: SENT]
+[INFO] [2026-08-11T10:23:14.403Z] [Notification Service - Kafka] Received event on topic: 'due.paid'
+[INFO] [2026-08-11T10:23:14.403Z] [MOCK EMAIL DETECTED] Skipping SMTP for dummy address: user9@example.com
+[INFO] [2026-08-11T10:23:14.554Z] 💾 Notification record saved to DB [ID: c7416faa-4307-4910-894a-43701c4d24c7 | Status: SENT]
+[INFO] [2026-08-11T10:29:09.107Z] [Notification Service - Kafka] Received event on topic: 'due.created'
+[INFO] [2026-08-11T10:29:15.673Z] [E-MAIL SEND] Real email delivered to adithya.kiran@gadgeon.com
+[INFO] [2026-08-11T10:29:15.833Z] 💾 Notification record saved to DB [ID: f4c41662-4919-4152-9e9c-971cd4552a45 | Status: SENT]
+[INFO] [2026-08-11T10:30:24.044Z] [Notification Service - Kafka] Received event on topic: 'due.paid'
+[INFO] [2026-08-11T10:30:29.681Z] [E-MAIL SEND] Real email delivered to adithya.kiran@gadgeon.com
+[INFO] [2026-08-11T10:30:29.852Z] 💾 Notification record saved to DB [ID: 19cc2580-0a92-4489-aba2-cd121519bbe9 | Status: SENT]
+[INFO] [2026-08-17T04:27:56.381Z] Notification Database Connected
+[INFO] [2026-08-17T04:27:56.683Z] Created topics: due.created, due.paid
+[INFO] [2026-08-17T04:27:56.694Z] Kafka Consumer Connected.
+[INFO] [2026-08-17T04:27:56.706Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-08-17T04:28:00.376Z] Notification Service running on http://localhost:3002
+[INFO] [2026-08-17T08:53:24.240Z] Notification Database Connected
+[INFO] [2026-08-17T08:53:24.313Z] Kafka Consumer Connected.
+[INFO] [2026-08-17T08:53:24.324Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-08-19T09:19:04.017Z] Notification Database Connected
+[INFO] [2026-08-19T09:19:04.364Z] Created topics: due.created, due.paid
+[INFO] [2026-08-19T09:19:04.377Z] Kafka Consumer Connected.
+[INFO] [2026-08-19T09:19:04.386Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-08-19T09:19:08.219Z] Notification Service running on http://localhost:3002
+[INFO] [2026-08-19T10:12:20.870Z] [Notification Service - Kafka] Received event on topic: 'due.created'
+[ERROR] [2026-08-19T10:12:24.287Z] [E-MAIL ERROR] E-mail could't be send due to some reasons. Error: No recipients defined
+    at SMTPConnection._formatError (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-connection\index.js:938:19)
+    at SMTPConnection._setEnvelope (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-connection\index.js:1204:34)
+    at SMTPConnection.send (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-connection\index.js:744:14)
+    at sendMessage (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-transport\index.js:233:28)
+    at C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-transport\index.js:290:25
+    at SMTPConnection._actionAUTHComplete (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-connection\index.js:1798:9)
+    at SMTPConnection.<anonymous> (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-connection\index.js:669:26)
+    at SMTPConnection._processResponse (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-connection\index.js:1150:20)
+    at SMTPConnection._onData (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-connection\index.js:898:14)
+    at SMTPConnection._onSocketData (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-connection\index.js:224:44)
+[INFO] [2026-08-19T10:12:24.461Z] Notification record saved to DB [ID: d7f78b2b-13fa-4670-b1e4-cb094c60ff70 | Status: SENT]
+[INFO] [2026-08-19T10:12:38.854Z] [Notification Service - Kafka] Received event on topic: 'due.paid'
+[ERROR] [2026-08-19T10:12:40.981Z] [E-MAIL ERROR] E-mail could't be send due to some reasons. Error: No recipients defined
+    at SMTPConnection._formatError (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-connection\index.js:938:19)
+    at SMTPConnection._setEnvelope (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-connection\index.js:1204:34)
+    at SMTPConnection.send (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-connection\index.js:744:14)
+    at sendMessage (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-transport\index.js:233:28)
+    at C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-transport\index.js:290:25
+    at SMTPConnection._actionAUTHComplete (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-connection\index.js:1798:9)
+    at SMTPConnection.<anonymous> (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-connection\index.js:669:26)
+    at SMTPConnection._processResponse (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-connection\index.js:1150:20)
+    at SMTPConnection._onData (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-connection\index.js:898:14)
+    at SMTPConnection._onSocketData (C:\Users\alviya.sunny\Training\library-api\notification-service\node_modules\nodemailer\lib\smtp-connection\index.js:224:44)
+[INFO] [2026-08-19T10:12:41.145Z] Notification record saved to DB [ID: d9743cd7-bf1d-4f64-bee7-725b3b622b1b | Status: SENT]
+[INFO] [2026-09-01T07:29:50.424Z] Notification Database Connected
+[INFO] [2026-09-01T07:29:50.662Z] Created topics: due.created, due.paid
+[INFO] [2026-09-01T07:29:50.672Z] Kafka Consumer Connected.
+[INFO] [2026-09-01T07:29:50.678Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-01T07:29:54.107Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-02T03:46:04.087Z] Notification Database Connected
+[INFO] [2026-09-02T03:46:04.357Z] Created topics: due.created, due.paid
+[INFO] [2026-09-02T03:46:04.371Z] Kafka Consumer Connected.
+[INFO] [2026-09-02T03:46:04.383Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-02T03:46:07.814Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-02T07:06:29.640Z] Notification Database Connected
+[INFO] [2026-09-02T07:06:29.699Z] Kafka Consumer Connected.
+[INFO] [2026-09-02T07:06:29.706Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-02T07:06:53.624Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-02T09:50:30.775Z] Notification Database Connected
+[INFO] [2026-09-02T09:50:30.854Z] Kafka Consumer Connected.
+[INFO] [2026-09-02T09:50:30.863Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-02T09:50:33.933Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-02T11:30:42.478Z] [Notification Service - Kafka] Received event on topic: 'due.created'
+[INFO] [2026-09-02T11:30:42.481Z] [MOCK EMAIL DETECTED] Skipping SMTP for dummy address: user10@example.com
+[INFO] [2026-09-02T11:30:42.651Z] Notification record saved to DB [ID: 1a0ec237-d7d9-4860-a497-7a23e2e8610c | Status: SENT]
+[INFO] [2026-09-03T06:43:18.982Z] Notification Database Connected
+[INFO] [2026-09-03T06:43:19.033Z] Kafka Consumer Connected.
+[INFO] [2026-09-03T06:43:19.040Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-03T06:43:22.098Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-08T07:17:25.723Z] Notification Database Connected
+[INFO] [2026-09-08T07:17:25.770Z] Kafka Consumer Connected.
+[INFO] [2026-09-08T07:17:25.777Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-08T07:17:28.851Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-08T07:19:43.512Z] [Notification Service - Kafka] Received event on topic: 'due.paid'
+[INFO] [2026-09-08T07:19:43.512Z] [MOCK EMAIL DETECTED] Skipping SMTP for dummy address: user10@example.com
+[INFO] [2026-09-08T07:19:43.657Z] Notification record saved to DB [ID: 645a948c-0805-49bc-946c-be32d4911b1a | Status: SENT]
+[INFO] [2026-09-08T09:48:06.625Z] Notification Database Connected
+[INFO] [2026-09-08T09:48:06.661Z] Kafka Consumer Connected.
+[INFO] [2026-09-08T09:48:06.674Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-08T09:48:27.239Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-08T10:21:46.279Z] Notification Database Connected
+[INFO] [2026-09-08T10:21:46.324Z] Kafka Consumer Connected.
+[INFO] [2026-09-08T10:21:46.328Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-08T10:21:49.409Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-08T10:21:53.911Z] [Notification Service - Kafka] Received event on topic: 'due.created'
+[INFO] [2026-09-08T10:21:53.912Z] [MOCK EMAIL DETECTED] Skipping SMTP for dummy address: user10@example.com
+[INFO] [2026-09-08T10:21:53.933Z] Notification record saved to DB [ID: 67d9d607-2a97-4736-8c79-0f1e131629c0 | Status: SENT]
+[INFO] [2026-09-08T10:23:16.364Z] [Notification Service - Kafka] Received event on topic: 'due.paid'
+[INFO] [2026-09-08T10:23:16.365Z] [MOCK EMAIL DETECTED] Skipping SMTP for dummy address: user10@example.com
+[INFO] [2026-09-08T10:23:16.523Z] Notification record saved to DB [ID: cafbe7c6-29e6-497d-a4e4-e5f8466a364c | Status: SENT]
+[INFO] [2026-09-08T12:19:25.154Z] Notification Database Connected
+[INFO] [2026-09-08T12:19:25.189Z] Kafka Consumer Connected.
+[INFO] [2026-09-08T12:19:25.193Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-08T12:19:28.225Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-08T12:19:34.715Z] [Notification Service - Kafka] Received event on topic: 'due.created'
+[INFO] [2026-09-08T12:19:34.716Z] [MOCK EMAIL DETECTED] Skipping SMTP for dummy address: user10@example.com
+[INFO] [2026-09-08T12:19:34.738Z] Notification record saved to DB [ID: 4ab635ac-1b82-484d-be53-e13cea03f9f2 | Status: SENT]
+[INFO] [2026-09-08T12:24:26.191Z] Notification Database Connected
+[INFO] [2026-09-08T12:24:26.224Z] Kafka Consumer Connected.
+[INFO] [2026-09-08T12:24:26.229Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-08T12:24:29.260Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-08T12:24:29.277Z] [Notification Service - Kafka] Received event on topic: 'due.paid'
+[INFO] [2026-09-08T12:24:29.278Z] [MOCK EMAIL DETECTED] Skipping SMTP for dummy address: user10@example.com
+[INFO] [2026-09-08T12:24:29.296Z] Notification record saved to DB [ID: e683506c-386f-4b7c-b8fa-900fa07c6c13 | Status: SENT]
+[INFO] [2026-09-09T08:38:46.648Z] Notification Database Connected
+[INFO] [2026-09-09T08:38:46.701Z] Kafka Consumer Connected.
+[INFO] [2026-09-09T08:38:46.707Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-09T08:38:49.777Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-09T09:15:32.323Z] [Notification Service - Kafka] Received event on topic: 'due.created'
+[INFO] [2026-09-09T09:15:32.324Z] NotificationService: Due-created event received {"due_id":"90b60fa1-b7dd-4b85-80de-a261c9fca746","user_id":10,"amount":14}
+[INFO] [2026-09-09T09:15:32.324Z] [E-MAIL] Send requested {"to":"user10@example.com","subject":"Fine Notice: New Due Created"}
+[INFO] [2026-09-09T09:15:32.325Z] [MOCK EMAIL DETECTED] Skipping SMTP for dummy address: user10@example.com
+[INFO] [2026-09-09T09:15:32.325Z] NotificationService: Email dispatched {"user_id":10,"type":"DUE_CREATED"}
+[INFO] [2026-09-09T09:15:32.456Z] Notification record saved to DB [ID: 74a8c0bf-62f7-4b95-9292-2502f8550a5f | Status: SENT]
+[INFO] [2026-09-09T09:15:46.627Z] [Notification Service - Kafka] Received event on topic: 'due.paid'
+[INFO] [2026-09-09T09:15:46.628Z] NotificationService: Due-paid event received {"due_id":"90b60fa1-b7dd-4b85-80de-a261c9fca746","user_id":10,"amount":"14.00"}
+[INFO] [2026-09-09T09:15:46.628Z] [E-MAIL] Send requested {"to":"user10@example.com","subject":"Payment Receipt: Fine Paid Successfully"}
+[INFO] [2026-09-09T09:15:46.628Z] [MOCK EMAIL DETECTED] Skipping SMTP for dummy address: user10@example.com
+[INFO] [2026-09-09T09:15:46.628Z] NotificationService: Email dispatched {"user_id":10,"type":"DUE_PAID"}
+[INFO] [2026-09-09T09:15:46.756Z] Notification record saved to DB [ID: b113474f-e492-41d5-b613-0f8f2cb0a2c8 | Status: SENT]
+[INFO] [2026-09-09T09:33:13.612Z] Notification Database Connected
+[INFO] [2026-09-09T09:33:13.650Z] Kafka Consumer Connected.
+[INFO] [2026-09-09T09:33:13.655Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-09T09:33:16.695Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-09T09:33:27.825Z] [Notification Service - Kafka] Received event on topic: 'due.created'
+[INFO] [2026-09-09T09:33:27.826Z] NotificationService: Due-created event received {"due_id":"5bcad22d-16e6-44c6-9208-0fa47e01d06f","user_id":10,"amount":14}
+[INFO] [2026-09-09T09:33:27.826Z] [E-MAIL] Send requested {"to":"user10@example.com","subject":"Fine Notice: New Due Created"}
+[INFO] [2026-09-09T09:33:27.826Z] [MOCK EMAIL DETECTED] Skipping SMTP for dummy address: user10@example.com
+[INFO] [2026-09-09T09:33:27.826Z] NotificationService: Email dispatched {"user_id":10,"type":"DUE_CREATED"}
+[INFO] [2026-09-09T09:33:27.996Z] Notification record saved to DB [ID: c9b9c42f-66f5-4545-9e71-b792b2dbedf8 | Status: SENT]
+[INFO] [2026-09-09T09:41:27.594Z] Notification Database Connected
+[INFO] [2026-09-09T09:41:27.625Z] Kafka Consumer Connected.
+[INFO] [2026-09-09T09:41:27.631Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-09T09:41:30.657Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-09T09:41:30.682Z] [Notification Service - Kafka] Received event on topic: 'due.paid'
+[INFO] [2026-09-09T09:41:30.682Z] NotificationService: Due-paid event received {"due_id":"5bcad22d-16e6-44c6-9208-0fa47e01d06f","user_id":10,"amount":"14.00"}
+[INFO] [2026-09-09T09:41:30.682Z] [E-MAIL] Send requested {"to":"user10@example.com","subject":"Payment Receipt: Fine Paid Successfully"}
+[INFO] [2026-09-09T09:41:30.683Z] [MOCK EMAIL DETECTED] Skipping SMTP for dummy address: user10@example.com
+[INFO] [2026-09-09T09:41:30.683Z] NotificationService: Email dispatched {"user_id":10,"type":"DUE_PAID"}
+[INFO] [2026-09-09T09:41:30.706Z] Notification record saved to DB [ID: 9467e233-f259-4fa7-8d55-0056bab8cb5f | Status: SENT]
+[INFO] [2026-09-09T10:25:51.904Z] Notification Database Connected
+[INFO] [2026-09-09T10:25:52.168Z] Created topics: due.created, due.paid
+[INFO] [2026-09-09T10:25:52.179Z] Kafka Consumer Connected.
+[INFO] [2026-09-09T10:25:52.187Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-09T10:25:55.587Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-10T03:37:49.600Z] Notification Database Connected
+[INFO] [2026-09-10T03:37:49.910Z] Created topics: due.created, due.paid
+[INFO] [2026-09-10T03:37:49.917Z] Kafka Consumer Connected.
+[INFO] [2026-09-10T03:37:49.926Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-10T03:37:53.384Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-10T05:09:36.446Z] Notification Database Connected
+[INFO] [2026-09-10T05:09:36.479Z] Kafka Consumer Connected.
+[INFO] [2026-09-10T05:09:36.484Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-10T05:09:39.525Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-10T05:10:44.420Z] UserController: GET /users triggered
+[INFO] [2026-09-10T05:10:44.558Z] NotificationService: Successfully fetched notifications {"count":18}
+[INFO] [2026-09-10T05:16:57.242Z] Notification Database Connected
+[INFO] [2026-09-10T05:16:57.267Z] Kafka Consumer Connected.
+[INFO] [2026-09-10T05:16:57.272Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-10T05:17:18.141Z] Notification Database Connected
+[INFO] [2026-09-10T05:17:18.175Z] Kafka Consumer Connected.
+[INFO] [2026-09-10T05:17:18.180Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-10T05:17:22.327Z] Notification Database Connected
+[INFO] [2026-09-10T05:17:22.352Z] Kafka Consumer Connected.
+[INFO] [2026-09-10T05:17:22.357Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-10T05:17:55.051Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-10T05:18:53.090Z] UserController: GET /users triggered
+[INFO] [2026-09-10T05:18:53.309Z] NotificationService: Successfully fetched notifications {"count":18}
+[INFO] [2026-09-10T06:21:45.358Z] Notification Database Connected
+[INFO] [2026-09-10T06:21:45.387Z] Kafka Consumer Connected.
+[INFO] [2026-09-10T06:21:45.391Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-10T06:22:07.689Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-10T07:16:36.984Z] Notification Database Connected
+[INFO] [2026-09-10T07:16:37.011Z] Kafka Consumer Connected.
+[INFO] [2026-09-10T07:16:37.015Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-10T07:16:40.050Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-10T08:47:15.626Z] Notification Database Connected
+[INFO] [2026-09-10T08:47:15.662Z] Kafka Consumer Connected.
+[INFO] [2026-09-10T08:47:15.672Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-10T08:47:33.906Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-10T08:58:25.132Z] [Notification Service - Kafka] Received event on topic: 'due.created'
+[INFO] [2026-09-10T08:58:25.132Z] NotificationService: Due-created event received {"due_id":"23835180-b82b-4061-8436-e4baae3b2d50","user_id":10,"amount":16}
+[INFO] [2026-09-10T08:58:25.132Z] [E-MAIL] Send requested {"to":"user10@example.com","subject":"Fine Notice: New Due Created"}
+[INFO] [2026-09-10T08:58:25.132Z] [MOCK EMAIL DETECTED] Skipping SMTP for dummy address: user10@example.com
+[INFO] [2026-09-10T08:58:25.133Z] NotificationService: Email dispatched {"user_id":10,"type":"DUE_CREATED"}
+[INFO] [2026-09-10T08:58:25.273Z] Notification record saved to DB [ID: 8651a942-5829-4f58-b1d7-852d02f68b0f | Status: SENT]
+[INFO] [2026-09-10T09:13:25.503Z] [Notification Service - Kafka] Received event on topic: 'due.paid'
+[INFO] [2026-09-10T09:13:25.504Z] NotificationService: Due-paid event received {"due_id":"23835180-b82b-4061-8436-e4baae3b2d50","user_id":10,"amount":"16.00"}
+[INFO] [2026-09-10T09:13:25.504Z] [E-MAIL] Send requested {"to":"user10@example.com","subject":"Payment Receipt: Fine Paid Successfully"}
+[INFO] [2026-09-10T09:13:25.505Z] [MOCK EMAIL DETECTED] Skipping SMTP for dummy address: user10@example.com
+[INFO] [2026-09-10T09:13:25.505Z] NotificationService: Email dispatched {"user_id":10,"type":"DUE_PAID"}
+[INFO] [2026-09-10T09:13:25.674Z] Notification record saved to DB [ID: 79fede1c-1085-48ef-9ed8-9e516eb93efb | Status: SENT]
+[INFO] [2026-09-10T09:46:09.750Z] Notification Database Connected
+[INFO] [2026-09-10T09:46:09.807Z] Kafka Consumer Connected.
+[INFO] [2026-09-10T09:46:09.813Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-10T09:46:12.895Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-10T09:46:12.948Z] [Notification Service - Kafka] Received event on topic: 'due.paid'
+[INFO] [2026-09-10T09:46:12.948Z] NotificationService: Due-paid event received {"due_id":"59394539-0564-4286-812c-cad983ca9879","user_id":10,"amount":"16.00"}
+[INFO] [2026-09-10T09:46:12.949Z] [E-MAIL] Send requested {"to":"user10@example.com","subject":"Payment Receipt: Fine Paid Successfully"}
+[INFO] [2026-09-10T09:46:12.949Z] [MOCK EMAIL DETECTED] Skipping SMTP for dummy address: user10@example.com
+[INFO] [2026-09-10T09:46:12.949Z] NotificationService: Email dispatched {"user_id":10,"type":"DUE_PAID"}
+[INFO] [2026-09-10T09:46:12.971Z] Notification record saved to DB [ID: 9bb29932-6411-4021-909b-57e7563b87f8 | Status: SENT]
+[INFO] [2026-09-10T09:46:12.996Z] [Notification Service - Kafka] Received event on topic: 'due.created'
+[INFO] [2026-09-10T09:46:12.996Z] NotificationService: Due-created event received {"due_id":"59394539-0564-4286-812c-cad983ca9879","user_id":10,"amount":16}
+[INFO] [2026-09-10T09:46:12.996Z] [E-MAIL] Send requested {"to":"user10@example.com","subject":"Fine Notice: New Due Created"}
+[INFO] [2026-09-10T09:46:12.996Z] [MOCK EMAIL DETECTED] Skipping SMTP for dummy address: user10@example.com
+[INFO] [2026-09-10T09:46:12.996Z] NotificationService: Email dispatched {"user_id":10,"type":"DUE_CREATED"}
+[INFO] [2026-09-10T09:46:13.000Z] Notification record saved to DB [ID: ab22fc2b-643c-40fb-8afb-7e8bdd412717 | Status: SENT]
+[INFO] [2026-09-10T10:19:31.330Z] Notification Database Connected
+[INFO] [2026-09-10T10:19:31.364Z] Kafka Consumer Connected.
+[INFO] [2026-09-10T10:19:31.368Z] Notification Consumer: Subscribed to 'due.created' and 'due.paid'
+[INFO] [2026-09-10T10:19:34.410Z] Notification Service running on http://localhost:3002
+[INFO] [2026-09-10T10:19:34.438Z] [Notification Service - Kafka] Received event on topic: 'due.created'
+[INFO] [2026-09-10T10:19:34.438Z] NotificationService: Due-created event received {"due_id":"ef24ba28-bed6-4845-9216-dbf9690335e8","user_id":10,"amount":16}
+[INFO] [2026-09-10T10:19:34.439Z] [E-MAIL] Send requested {"to":"user10@example.com","subject":"Fine Notice: New Due Created"}
+[INFO] [2026-09-10T10:19:34.439Z] [MOCK EMAIL DETECTED] Skipping SMTP for dummy address: user10@example.com
+[INFO] [2026-09-10T10:19:34.439Z] NotificationService: Email dispatched {"user_id":10,"type":"DUE_CREATED"}
+[INFO] [2026-09-10T10:19:34.480Z] Notification record saved to DB [ID: 93d40dcb-b1e2-437f-a59b-0f823b485592 | Status: SENT]
+[INFO] [2026-09-10T10:33:55.552Z] [Notification Service - Kafka] Received event on topic: 'due.paid'
+[INFO] [2026-09-10T10:33:55.553Z] NotificationService: Due-paid event received {"due_id":"ef24ba28-bed6-4845-9216-dbf9690335e8","user_id":10,"amount":"16.00"}
+[INFO] [2026-09-10T10:33:55.553Z] [E-MAIL] Send requested {"to":"user10@example.com","subject":"Payment Receipt: Fine Paid Successfully"}
+[INFO] [2026-09-10T10:33:55.553Z] [MOCK EMAIL DETECTED] Skipping SMTP for dummy address: user10@example.com
+[INFO] [2026-09-10T10:33:55.553Z] NotificationService: Email dispatched {"user_id":10,"type":"DUE_PAID"}
+[INFO] [2026-09-10T10:33:55.835Z] Notification record saved to DB [ID: 453bf465-bdaa-4a16-b08d-29f4a9d8a00d | Status: SENT]

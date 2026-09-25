@@ -24,14 +24,16 @@ export const kafka = new Kafka({
 
 export const producer = kafka.producer({ createPartitioner: Partitioners.DefaultPartitioner, });
 
-export const consumer = kafka.consumer({ groupId: "library-service-group" });
+export const consumer = kafka.consumer({ 
+  groupId: "library-service-group" 
+});
 
 export async function connectKafka() {
   const admin = kafka.admin();
 
   try {
     await admin.connect();
-    Logger.info("Kafka Admin: Connected successfully.");
+    Logger.info("[KAFKA] Kafka Admin: Connected successfully.");
 
     // Fetch existing topics from the cluster
     const existingTopics = await admin.listTopics();
@@ -52,24 +54,26 @@ export async function connectKafka() {
       });
 
       if (created) {
-        Logger.info(`Kafka Admin: Created missing topics: ${topicsToCreate.map((t) => t.topic).join(", ")}`);
+        Logger.info(`[KAFKA] Kafka Admin: Created missing topics: ${topicsToCreate.map((t) => t.topic).join(", ")}`);
       }
     } else {
-      Logger.info("Kafka Admin: All required topics already exist.");
+      Logger.info("[KAFKA] Kafka Admin: All required topics already exist.");
     }
   } catch (error: any) {
-    Logger.error("Kafka Admin Error while setting up topics:", error);
+    Logger.error("[KAFKA] Kafka Admin Error while setting up topics:", error);
   } finally {
     await admin.disconnect();
-    Logger.info("Kafka Admin: Disconnected.");
+    Logger.info("[KAFKA] Kafka Admin: Disconnected.");
   }
   try {
     await producer.connect();
-    Logger.info("Kafka Producer Connected");
+    Logger.info("[KAFKA] Kafka Producer Connected");
 
     await consumer.connect();
-    Logger.info("Kafka Consumer Connected");
+    Logger.info("[KAFKA] Kafka Consumer Connected");
   } catch (error) {
-    Logger.warn("Kafka unavailable. Running app without messaging.");
+    Logger.warn("[KAFKA] Kafka unavailable. Running app without messaging.");
   }
 }
+
+

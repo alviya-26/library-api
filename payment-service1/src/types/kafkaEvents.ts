@@ -1,6 +1,7 @@
 export interface LoanOverdueEvent {
   loan_id: number;
   user_id: number;
+  user_email: string;
   overdue_days: number;
   due_date: string;
   return_date: string;

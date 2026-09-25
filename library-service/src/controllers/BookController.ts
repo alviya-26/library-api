@@ -12,18 +12,21 @@ export class BookController {
     const { id } = req.params;
 
     if (!id) {
+      Logger.warn(`BookController: Missing ID parameter`);
       res.status(400).json({ success: false, error: 'Book ID parameter is required' });
       return null;
     }
 
     const bookId = parseInt(id.toString(), 10);
     if (isNaN(bookId)) {
+      Logger.warn(`BookController: Invalid ID format`, { id });
       res.status(400).json({ error: 'Invalid ID format' });
       return null;
     }
 
     const book = await this.bookService.findBookById(bookId);
     if (!book) {
+      Logger.error(`BookController: Book of ID ${bookId} not found`);
       res.status(404).json({ error: 'Book not found' });
       return;
     }
@@ -44,6 +47,7 @@ export class BookController {
       const { books, pagination } = await this.bookService.getAllBooks(sanitizedPage, sanitizedLimit);
 
       if (books.length === 0) {
+        Logger.info(`BookController: No books found for page`, { page: sanitizedPage, limit: sanitizedLimit });
         res.status(404).json({
           success: false,
           message: "No books found on this page",
@@ -52,6 +56,7 @@ export class BookController {
         return;
       }
 
+      Logger.info(`BookController: Successfully fetched books`, { count: books.length, page: pagination.currentPage });
       res.status(200).json({
         success: true,
         count: books.length,
@@ -77,18 +82,20 @@ export class BookController {
       res.status(200).json(book);
       Logger.info(`BookController: Successfully fetched book by ID`, { book_id: book.book_id });
     } catch (error) {
-        Logger.error(`BookController: Error in getBookById`, { error });
+        Logger.error(`BookController: Error in getBookById`, error);
         next(error);
     }
   }
 
   // POST: Get books by title
   public getBooksByName = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    Logger.info(`BookController: GET /books/title/:title triggered`, { params: req.params });
     try {
       const rawTitle = req.params.title;
       const title = Array.isArray(rawTitle) ? rawTitle[0] : rawTitle;
 
       if (!title) {
+        Logger.warn(`BookController: Book title parameter is missing`);
         res.status(400).json({ error: "The 'title' parameter is required" });
         return;
       }
@@ -96,16 +103,19 @@ export class BookController {
       const books = await this.bookService.findBooksByTitle(title);
 
       if (!books || books.length === 0) { // Since it can return an empty array, should check whether length is 0 
+        Logger.info(`BookController: No books found for title`, { title });
         res.status(404).json({ success: false, error: "Book not Found" }); 
         return;
       }
 
+      Logger.info(`BookController: Successfully fetched books by title`, { title, count: books.length });
       res.status(200).json({
         success: true,
         count: books.length,
         data: books
       });
     } catch (error: any) {
+      Logger.error(`BookController: Error in getBooksByName`, { error });
       next(error); 
     }
   };
@@ -117,11 +127,13 @@ export class BookController {
       const { title, author, publishedYear } = req.body;
 
       if (!title || typeof title !== 'string' || title.trim() === '') {
+        Logger.warn(`BookController: Create rejected because title is invalid`);
         res.status(400).json({ success: false, error: "Validation failed: 'title' is required and must be a string." });
         return;
       }
 
       if (!author || typeof author !== 'string' || author.trim() === '') {
+        Logger.warn(`BookController: Create rejected because author is invalid`);
         res.status(400).json({ success: false, error: "Validation failed: 'author' is required and must be a string." });
         return;
       }
@@ -143,6 +155,7 @@ export class BookController {
       const { filePath } = req.body;
 
       if (!filePath || typeof filePath !== 'string') {
+        Logger.warn(`BookController: Bulk import rejected because filePath is invalid`);
         res.status(400).json({ success: false, error: "Validation failed: 'filePath' is required and must be a string." });
         return;
       }
@@ -151,6 +164,7 @@ export class BookController {
       const lines = rawCsv.split(/\r?\n/).map(line => line.trim()).filter(line => line.length > 0);
 
       if (lines.length < 2) {
+        Logger.warn(`BookController: Bulk import rejected because CSV has no data rows`);
         res.status(400).json({ success: false, error: 'CSV file must include a header row and at least one data row.' });
         return;
       }
@@ -159,6 +173,7 @@ export class BookController {
       const expectedHeader = ['title', 'author', 'publishedYear'];
 
       if (header.length < 2 || !expectedHeader.every((column, index) => header[index] === column)) {
+        Logger.warn(`BookController: Bulk import rejected because CSV header is invalid`);
         res.status(400).json({
           success: false,
           error: "CSV header must be: title,author,publishedYear",
@@ -178,6 +193,7 @@ export class BookController {
 
       const invalidRow = booksData.find(row => !row.book_title || !row.author || Number.isNaN(row.publishedYear));
       if (invalidRow) {
+        Logger.warn(`BookController: Bulk import rejected because CSV contains an invalid row`, { row: invalidRow.rowIndex });
         res.status(400).json({
           success: false,
           error: `Invalid row in CSV at line ${invalidRow.rowIndex}. Ensure title and author are set and publishedYear is numeric.`,
@@ -206,10 +222,12 @@ export class BookController {
         const { title, author, publishedYear } = req.body;
 
         if (title !== undefined && (typeof title !== 'string' || title.trim() === '')) {
+        Logger.warn(`BookController: Update rejected because title is invalid`, { book_id: book.book_id });
         res.status(400).json({ success: false, error: "Validation failed: 'title' must be a valid string." });
         return;
         }
         if (author !== undefined && (typeof author !== 'string' || author.trim() === '')) {
+        Logger.warn(`BookController: Update rejected because author is invalid`, { book_id: book.book_id });
         res.status(400).json({ success: false, error: "Validation failed: 'author' must be a valid string." });
         return;
         }
@@ -240,7 +258,7 @@ export class BookController {
 
       await this.bookService.deleteBook(book);
       res.status(200).json({message: 'Book Deleted'});
-      Logger.info(`BookController: Successfully deleted book`);
+      Logger.info(`BookController: Successfully deleted book`, { book_id: book.book_id });
     } catch (error) {
       Logger.error(`BookController: Error in deleteBook`, { error });
       next(error);

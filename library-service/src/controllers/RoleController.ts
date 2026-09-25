@@ -12,6 +12,10 @@ export class RoleController {
 
       const { role_name, description } = req.body;
 
+      if (!role_name || typeof role_name !== "string") {
+        Logger.warn(`RoleController: Role creation rejected because role_name is invalid`);
+      }
+
       const role = await this.roleService.createRole(role_name, description);
       res.status(201).json({ success: true, data: role });
       

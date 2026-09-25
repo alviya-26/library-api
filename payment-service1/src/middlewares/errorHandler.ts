@@ -1,17 +1,29 @@
 import type { Request, Response, NextFunction } from 'express';
+import { Logger } from '../utils/Logger.js';
 
 export const globalErrorHandler = (err: any, req: Request, res: Response, next: NextFunction) => {
-  // Log the full error to your server console for debugging
-  console.error("API Error:", err.message || err);
+  const message = err?.message || 'Unknown server error';
+  Logger.error('API Error', {
+    method: req.method,
+    url: req.originalUrl,
+    message,
+    stack: err?.stack,
+    error: err,
+  });
 
-  // Check for specific service layer business errors
-  if (err.message.includes("not found")) {
-    res.status(404).json({ success: false, error: err.message });
+  if (res.headersSent) {
+    next(err);
     return;
   }
 
-  if (err.message.includes("already exists") || err.message.includes("Conflict")) {
-    res.status(409).json({ success: false, error: err.message });
+  // Check for specific service layer business errors
+  if (typeof message === 'string' && message.includes("not found")) {
+    res.status(404).json({ success: false, error: message });
+    return;
+  }
+
+  if (typeof message === 'string' && (message.includes("already exists") || message.includes("Conflict"))) {
+    res.status(409).json({ success: false, error: message });
     return;
   }
 
